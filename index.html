@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bi 的圣诞节</title>
+<meta name="claude:search" content="一个圣诞主题的云养猫小游戏：照顾一只叫 bi 的白色胖猫，喂饭、摸摸、陪玩、哄睡，玩接礼物小游戏赚铃铛币，给它买圣诞帽、鹿角、围巾，装饰圣诞树。夜晚雪景小屋画面，有圣诞倒计时和每日签到，进度会自动保存。类似电子宠物、拓麻歌子式的养成小游戏。">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#4a0f1c;--wall:#7c1d2c;--wall2:#6a1726;--wood:#4a2a1c;--gold:#f5c451;--ink:#fff6ea;--snow:#fffdf8;--red:#d8323c;--pine:#1f5a3a;--card:#5e1524;--line:#2a0a10}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,.fun{font-family:"ZCOOL KuaiLe","PingFang SC",system-ui,sans-serif;font-weight:400}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px;border-radius:14px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header{background:var(--bg)}
+header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:10px}
+h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.05;color:var(--snow)}
+h1 b{color:var(--gold);font-weight:400}
+.cd{font-size:15px;opacity:.9}
+.chips{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.chip{background:var(--card);border-radius:999px;padding:6px 12px;font-size:15px;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b8,var(--gold) 55%,#b8861d);display:inline-block;flex:none}
+.icon-btn{background:var(--card);width:44px;padding:0;border-radius:50%;font-size:14px}
+
+/* stage */
+.stage{position:relative;height:min(60vh,520px);min-height:380px;overflow:hidden;background:linear-gradient(var(--wall) 0 72%,var(--wood) 72%);user-select:none}
+.stage::before{content:"";position:absolute;inset:0 0 28% 0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.08) 46px 48px)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:28%;background:repeating-linear-gradient(90deg,#55311f 0 90px,#4a2a1c 90px 180px);border-top:6px solid #3a1f14}
+.rug{position:absolute;left:50%;bottom:4%;width:min(64%,420px);height:16%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#c23a44 0 55%,#f5c451 55% 59%,#a32a35 59%)}
+.win{position:absolute;left:5%;top:8%;width:min(30%,220px);aspect-ratio:4/5;background:linear-gradient(#0d1b3d,#2c3f74);border:10px solid #f3e3c9;border-radius:10px 10px 4px 4px;overflow:hidden;box-shadow:0 8px 0 #3d0c16}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(50% - 4px),#f3e3c9 calc(50% - 4px) calc(50% + 4px),transparent 0),linear-gradient(transparent calc(50% - 4px),#f3e3c9 calc(50% - 4px) calc(50% + 4px),transparent 0)}
+.win .moon{position:absolute;right:14%;top:10%;width:22%;aspect-ratio:1;border-radius:50%;background:#fff6d0;box-shadow:0 0 24px #fff6d0}
+.win .hill{position:absolute;left:-10%;right:-10%;bottom:-18%;height:40%;background:var(--snow);border-radius:50%}
+.flake{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.9;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(20px,330px)}}
+.tree{position:absolute;right:3%;bottom:20%;width:min(30%,230px)}
+.fire{position:absolute;left:24%;bottom:27%;width:min(17%,130px);display:none}
+@media(min-width:620px){.fire{display:block}}
+.lights circle{animation:blink 1.6s infinite}
+.lights circle:nth-child(2n){animation-delay:.8s}
+.lights circle:nth-child(3n){animation-delay:.4s}
+@keyframes blink{50%{opacity:.25}}
+.star{transform-origin:100px 18px;animation:tw 2.4s infinite}
+@keyframes tw{50%{transform:scale(1.12)}}
+
+.bi{position:absolute;left:50%;bottom:6%;width:min(46%,290px);transform:translateX(-50%);cursor:pointer;touch-action:manipulation}
+.bi svg{display:block;width:100%;animation:breathe 2.6s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes breathe{50%{transform:scale(1.03,.97)}}
+.bi.squish svg{animation:squish .45s}
+@keyframes squish{30%{transform:scale(1.14,.84)}65%{transform:scale(.94,1.06)}}
+.bi.jump svg{animation:jump .7s}
+@keyframes jump{40%{transform:translateY(-22%) scale(.96,1.05)}80%{transform:translateY(0) scale(1.08,.92)}}
+.bi.eat .mouth{animation:chomp .3s infinite}
+@keyframes chomp{50%{transform:scaleY(.5)}}
+.mouth{transform-origin:102px 108px;transform-box:view-box}
+.tag{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);background:var(--gold);color:#4a0f1c;font-family:"ZCOOL KuaiLe",system-ui;font-size:22px;line-height:1;padding:5px 16px 7px;border-radius:8px;box-shadow:0 3px 0 #b8861d;pointer-events:none}
+.bubble{position:absolute;left:50%;bottom:100%;width:max-content;transform:translateX(-50%);background:#fff;color:#2a0a10;padding:8px 14px;border-radius:16px;font-size:16px;max-width:min(80%,320px);text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.2);transition:opacity .3s;pointer-events:none;z-index:4}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
+.bubble.hide{opacity:0}
+.fx{position:absolute;pointer-events:none;z-index:5;font-weight:700;animation:up 1.2s ease-out forwards}
+@keyframes up{to{transform:translateY(-90px) scale(1.3);opacity:0}}
+.night{position:absolute;inset:0;background:rgba(8,6,30,.62);opacity:0;transition:opacity .8s;pointer-events:none;z-index:3}
+.sleep .night{opacity:1}
+.zzz{position:absolute;left:58%;bottom:52%;font-family:"ZCOOL KuaiLe";font-size:30px;color:#cfe3ff;z-index:4;display:none;animation:zz 2s infinite}
+.sleep .zzz{display:block}
+@keyframes zz{0%{transform:translate(0,0);opacity:0}30%{opacity:1}100%{transform:translate(30px,-50px);opacity:0}}
+
+/* panel */
+.panel{background:var(--bg);padding:16px 0 28px}
+.bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bar{background:var(--card);border-radius:14px;padding:8px 12px}
+.bar .l{display:flex;justify-content:space-between;font-size:14px}
+.bar .t{height:10px;border-radius:6px;background:#3a0b15;margin-top:6px;overflow:hidden}
+.bar .f{height:100%;border-radius:6px;transition:width .5s}
+.lvl{display:flex;gap:10px;align-items:center;margin:12px 0 4px;font-size:14px}
+.lvl .t{flex:1;height:8px;border-radius:6px;background:#3a0b15;overflow:hidden}
+.lvl .f{height:100%;background:var(--gold);transition:width .5s}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.act{background:var(--snow);color:#4a0f1c;font-size:18px;padding:10px 4px;box-shadow:0 4px 0 #c9b8a2;font-family:"ZCOOL KuaiLe",system-ui}
+.act small{display:block;font-family:system-ui;font-size:13px;opacity:.7}
+.act:active{transform:translateY(3px);box-shadow:0 1px 0 #c9b8a2}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.more button{background:var(--red);font-size:17px;box-shadow:0 4px 0 #8b1a22;font-family:"ZCOOL KuaiLe",system-ui}
+.more button.gold{background:var(--gold);color:#4a0f1c;box-shadow:0 4px 0 #b8861d}
+.more button.pine{background:var(--pine);box-shadow:0 4px 0 #0f3321}
+.foot{margin-top:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;opacity:.75}
+.foot button{min-height:32px;background:none;text-decoration:underline;padding:0;font-size:13px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(20,2,8,.7);display:none;align-items:flex-end;justify-content:center;z-index:20;padding:0}
+.modal.on{display:flex}
+.sheet{background:#fff8ee;color:#3a0b15;width:min(100%,640px);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 24px}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:22px}}
+.sheet h2{font-family:"ZCOOL KuaiLe",system-ui;font-weight:400;font-size:30px;line-height:1.1;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sheet h3{margin:16px 0 8px;font-size:16px}
+.x{background:#eedfcb;width:44px;border-radius:50%;font-size:20px;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.item{background:#fff;border:2px solid #eedfcb;border-radius:16px;padding:8px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
+.item svg{width:84px;height:84px}
+.item.on{border-color:var(--red);background:#ffeef0}
+.item .n{font-size:15px;font-weight:600}
+.item button{width:100%;background:var(--red);color:#fff;font-size:15px}
+.item button.own{background:#eedfcb;color:#3a0b15}
+.item button.wear{background:var(--pine);color:#fff}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.feed button{background:#fff;border:2px solid #eedfcb;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#3a0b15}
+.feed svg{width:56px;height:56px}
+.feed small{font-size:13px;opacity:.75}
+.row{display:flex;gap:10px;margin-top:16px}
+.row button{flex:1;background:#eedfcb;color:#3a0b15;font-size:16px}
+.row button.p{background:var(--red);color:#fff}
+.letter{background:#fffdf6;border:2px dashed var(--red);border-radius:16px;padding:16px;font-size:17px;line-height:1.8;white-space:pre-line}
+
+/* game */
+.game{position:fixed;inset:0;background:linear-gradient(#0d1b3d,#3a2e6e 70%,#e9eef8 70%);z-index:30;display:none;flex-direction:column}
+.game.on{display:flex}
+.ghud{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#fff;font-size:18px}
+.ghud .sp{flex:1}
+.ghud button{background:rgba(255,255,255,.18);padding:0 14px}
+#cv{flex:1;width:100%;display:block;touch-action:none}
+.gover{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16px}
+.gover.on{display:flex}
+.gover .sheet{border-radius:22px;text-align:center}
+.big{font-family:"ZCOOL KuaiLe",system-ui;font-size:52px;line-height:1.05;color:var(--red)}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%) translateY(-300%);background:var(--gold);color:#4a0f1c;padding:10px 18px;border-radius:14px;z-index:40;transition:transform .35s;font-weight:600;max-width:90vw;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media(max-width:480px){.acts{gap:8px}.act{font-size:16px}.bars{gap:6px}.bar{padding:6px 8px}.bar .l{font-size:13px}.chips .chip{padding:5px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>bi 的<b>圣诞节</b></h1>
+  <div class="cd" id="cd">距离圣诞节还有…</div>
+  <div class="chips">
+    <span class="chip"><span class="coin"></span><span id="coins">0</span></span>
+    <button class="icon-btn" id="mute" aria-label="声音开关">声</button>
+  </div>
+</div></header>
+
+<section class="stage" id="stage">
+  <div class="floor"></div>
+  <div class="win"><div class="moon"></div><div class="hill"></div><div id="snow"></div></div>
+  <svg class="fire" viewBox="0 0 120 110" aria-hidden="true">
+    <rect x="0" y="0" width="120" height="14" rx="3" fill="#f3e3c9"/>
+    <rect x="6" y="14" width="108" height="96" fill="#9b3b2e"/>
+    <path d="M6 30h108M6 50h108M6 70h108M6 90h108M40 14v16M80 14v16M24 30v20M64 30v20M100 30v20M40 50v20M80 50v20" stroke="#7a2c22" stroke-width="2"/>
+    <rect x="26" y="52" width="68" height="58" rx="30" ry="30" fill="#200608"/>
+    <path id="flame" d="M44 108c-6-16 6-20 8-34 8 10 6 16 10 22 2-10 8-14 8-26 10 14 12 26 6 38z" fill="#ffb238"><animate attributeName="d" dur="0.9s" repeatCount="indefinite" values="M44 108c-6-16 6-20 8-34 8 10 6 16 10 22 2-10 8-14 8-26 10 14 12 26 6 38z;M44 108c-4-14 4-22 10-30 6 10 4 18 8 22 4-10 6-16 6-24 12 14 10 24 4 32z;M44 108c-6-16 6-20 8-34 8 10 6 16 10 22 2-10 8-14 8-26 10 14 12 26 6 38z"/></path>
+    <path d="M52 108c-2-8 4-12 6-18 4 6 4 10 6 12 2-4 4-6 4-10 6 8 4 12 2 16z" fill="#fff0a0"/>
+    <g id="stock" style="display:none"><path d="M86 14v22h10v8c0 6-12 8-14 2l-2-4 0-28z" fill="#d8323c" stroke="#fff" stroke-width="2"/><rect x="84" y="12" width="14" height="7" fill="#fff"/></g>
+  </svg>
+  <svg class="tree" id="tree" viewBox="0 0 200 260" aria-hidden="true"></svg>
+  <div class="rug"></div>
+  <div class="bi" id="bi" role="button" tabindex="0" aria-label="摸摸 bi"><div class="bubble hide" id="bubble"></div><div id="biSvg"></div><span class="tag">bi</span></div>
+  <div class="zzz">Z z z</div>
+  <div class="night"></div>
+</section>
+
+<section class="panel"><div class="wrap">
+  <div class="bars" id="bars"></div>
+  <div class="lvl"><span id="lvTxt">亲密度 Lv.1</span><div class="t"><div class="f" id="lvF"></div></div><span id="xpTxt">0/30</span></div>
+  <div class="acts">
+    <button class="act" id="aFeed">喂饭<small>饱食</small></button>
+    <button class="act" id="aPet">摸摸<small>开心</small></button>
+    <button class="act" id="aPlay">玩耍<small>开心</small></button>
+    <button class="act" id="aSleep">睡觉<small>精力</small></button>
+  </div>
+  <div class="more">
+    <button class="gold" id="bGame">接礼物</button>
+    <button id="bShop">装扮小店</button>
+    <button class="pine" id="bSign">每日礼物</button>
+  </div>
+  <div class="foot"><span id="saveTxt">进度自动保存在本浏览器</span><button id="bReset">重新开始</button></div>
+</div></section>
+
+<div class="modal" id="mFeed"><div class="sheet">
+  <h2>给 bi 吃点什么？<button class="x" data-close aria-label="关闭">×</button></h2>
+  <div class="feed" id="feedList"></div>
+</div></div>
+
+<div class="modal" id="mShop"><div class="sheet">
+  <h2>装扮小店<button class="x" data-close aria-label="关闭">×</button></h2>
+  <div style="font-size:14px">用接礼物赚的铃铛币换东西。帽子和脖子各能戴一件，点已拥有的再点一次可以摘下。</div>
+  <h3>帽子</h3><div class="grid" id="gHat"></div>
+  <h3>脖子</h3><div class="grid" id="gNeck"></div>
+  <h3>圣诞树和小屋</h3><div class="grid" id="gDecor"></div>
+</div></div>
+
+<div class="modal" id="mMsg"><div class="sheet">
+  <h2 id="msgT">提示<button class="x" data-close aria-label="关闭">×</button></h2>
+  <div id="msgB"></div>
+  <div class="row" id="msgR"></div>
+</div></div>
+
+<div class="game" id="game">
+  <div class="ghud"><span>得分 <b id="gScore">0</b></span><span class="sp"></span><span><b id="gTime">30</b> 秒</span><button id="gQuit">退出</button></div>
+  <canvas id="cv"></canvas>
+  <div class="gover" id="gOver"><div class="sheet">
+    <div class="big" id="gBig">0</div>
+    <p id="gMsg"></p>
+    <div class="row"><button id="gBack">回小屋</button><button class="p" id="gAgain">再玩一局</button></div>
+  </div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+const KEY='bi-xmas-v1';
+const DEF={food:70,joy:70,energy:80,coins:20,xp:0,lv:1,hat:'santa',neck:'',owned:['santa'],decor:['star'],sleep:false,t:Date.now(),sign:'',streak:0,best:0,mute:false,savedAt:0,games:0,letter:false};
+let S=null,mood='happy',tmpMood='',tmpTimer=0,eating=false;
+
+/* ---------- art ---------- */
+const BODY='M52,72 C46,52 50,34 60,20 L82,44 C96,39 108,39 120,42 L142,18 C150,32 152,48 150,62 C168,74 176,96 170,118 C166,130 160,136 156,140 C166,160 158,180 136,186 C130,196 120,196 116,188 C106,190 94,190 84,188 C80,196 68,196 64,186 C42,180 34,160 44,140 C34,132 28,118 30,104 C32,90 40,78 52,72 Z';
+const HATS={
+  santa:'<path d="M66,52 C70,30 96,14 124,14 C142,14 156,22 164,38 L152,44 C146,34 136,32 132,40 L140,50 Z" fill="#d8323c" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M62,50 Q100,36 142,48 L144,60 Q100,48 60,62 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><circle cx="160" cy="44" r="10" fill="#fff" stroke="#111" stroke-width="4"/>',
+  antler:'<g fill="none" stroke="#8a5a32" stroke-width="7" stroke-linecap="round"><path d="M80,42 L68,10 M72,22 L58,18 M70,16 L74,4"/><path d="M122,40 L136,8 M132,20 L148,16 M134,14 L130,2"/></g><circle cx="102" cy="64" r="0"/>',
+  top:'<rect x="74" y="6" width="54" height="36" rx="4" fill="#222" stroke="#111" stroke-width="4"/><rect x="74" y="30" width="54" height="8" fill="#d8323c"/><path d="M60,44 Q101,34 142,44 L142,50 Q101,40 60,50 Z" fill="#222" stroke="#111" stroke-width="4" stroke-linejoin="round"/><circle cx="118" cy="34" r="5" fill="#2f8a52"/>',
+  elf:'<path d="M70,50 C80,20 110,0 150,4 C134,14 128,30 134,48 Z" fill="#2f8a52" stroke="#111" stroke-width="4" stroke-linejoin="round"/><circle cx="150" cy="4" r="7" fill="#f5c451" stroke="#111" stroke-width="3"/><path d="M66,50 Q100,40 138,48 L138,58 Q100,50 64,60 Z" fill="#d8323c" stroke="#111" stroke-width="4" stroke-linejoin="round"/>',
+  bow:'<path d="M100,40 L80,28 L78,52 Z M100,40 L120,26 L124,50 Z" fill="#ff8fb1" stroke="#111" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="40" r="7" fill="#ff8fb1" stroke="#111" stroke-width="4"/>'
+};
+const NECKS={
+  scarf:'<path d="M44,134 Q100,152 158,134 L160,148 Q100,166 42,148 Z" fill="#d8323c" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M128,146 L136,176 L122,178 L118,150 Z" fill="#d8323c" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M60,144 L62,150 M80,149 L82,155 M100,151 L100,157 M120,149 L118,155 M140,144 L138,150" stroke="#fff" stroke-width="3"/>',
+  bell:'<path d="M50,134 Q100,150 152,134" fill="none" stroke="#d8323c" stroke-width="7" stroke-linecap="round"/><circle cx="101" cy="150" r="11" fill="#f5c451" stroke="#111" stroke-width="4"/><path d="M95,152 H107 M101,152 V160" stroke="#111" stroke-width="3"/>',
+  green:'<path d="M44,134 Q100,152 158,134 L160,148 Q100,166 42,148 Z" fill="#2f8a52" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M66,146 L72,150 M92,151 L98,155 M118,150 L124,148 M140,144 L146,142" stroke="#f5c451" stroke-width="4"/>'
+};
+function biSVG(m,hat,neck){
+  const eyes=m==='sleep'
+    ?'<path d="M78,80 Q86,88 94,80 M112,78 Q120,86 128,78" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>'
+    :'<circle cx="86" cy="80" r="7.5" fill="#111"/><circle cx="120" cy="78" r="7.5" fill="#111"/><circle cx="88.5" cy="77" r="2.6" fill="#fff"/><circle cx="122.5" cy="75" r="2.6" fill="#fff"/>';
+  const brows=(m==='hungry'||m==='sad'||m==='tired')?'<path d="M78,64 L91,69 M128,62 L116,68" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>':'<path d="M108,58 l4,6 M116,56 l3,6" stroke="#111" stroke-width="3" stroke-linecap="round"/>';
+  let mouth;
+  if(m==='smile') mouth='<path d="M88,98 c4,8 10,8 14,0 c4,8 10,8 14,0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><ellipse cx="74" cy="96" rx="9" ry="5" fill="#ff9aa8" opacity=".7"/><ellipse cx="132" cy="94" rx="9" ry="5" fill="#ff9aa8" opacity=".7"/>';
+  else if(m==='sleep') mouth='<path d="M94,100 q8,6 16,0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>';
+  else if(m==='hungry'||m==='sad'||m==='tired') mouth='<path d="M88,106 c4,-6 8,-6 10,0 c3,-6 8,-6 10,0 c3,-6 8,-6 10,0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>'+(m!=='tired'?'<path d="M82,90 q-4,10 0,14 q4,-4 0,-14 Z M124,88 q-4,10 0,14 q4,-4 0,-14 Z" fill="#8fd3ff" stroke="#3b7bbf" stroke-width="2"/>':'');
+  else mouth='<g class="mouth"><path d="M89,104 C97,101 109,101 117,102 C121,112 121,122 115,128 C107,124 99,124 91,128 C85,122 85,112 89,104 Z" fill="#ee8a8a" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M84,98 c3,-6 9,-6 10,1 c2,-7 11,-7 12,0 c1,-7 10,-7 11,-1 c2,-5 7,-4 7,1" fill="#fff" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  return `<svg viewBox="0 0 200 205" xmlns="http://www.w3.org/2000/svg">
+<defs><clipPath id="bc"><path d="${BODY}"/></clipPath></defs>
+<ellipse cx="100" cy="196" rx="60" ry="7" fill="#000" opacity=".22"/>
+<path d="${BODY}" fill="#fff"/>
+<g clip-path="url(#bc)"><path d="M20,10 L106,14 C112,40 106,62 92,70 C72,80 44,84 20,90 Z" fill="#d9a088"/></g>
+<path d="${BODY}" fill="none" stroke="#111" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M84,188 Q86,180 82,176 M116,188 Q114,180 118,176" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+<path d="M44,140 C38,124 46,112 58,116 C66,120 66,132 62,142" fill="#fff" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156,140 C162,124 154,112 142,116 C134,120 134,132 138,142" fill="#fff" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+${eyes}${brows}${mouth}${neck?NECKS[neck]||'':''}${hat?HATS[hat]||'':''}</svg>`;
+}
+function treeSVG(d){
+  const has=k=>d.includes(k);
+  let s='<rect x="88" y="214" width="24" height="30" fill="#6b3a1e"/><path d="M100,24 L160,110 L128,110 L176,176 L140,176 L190,222 L10,222 L60,176 L24,176 L72,110 L40,110 Z" fill="#1f6a3f" stroke="#123d25" stroke-width="4" stroke-linejoin="round"/><path d="M50,170 Q100,190 150,168 M66,106 Q100,120 134,104" fill="none" stroke="#2c8754" stroke-width="5"/>';
+  if(has('garland')) s+='<path d="M60,120 Q100,138 140,118 M44,180 Q100,204 160,178" fill="none" stroke="#f5c451" stroke-width="4" stroke-dasharray="2 6" stroke-linecap="round"/>';
+  if(has('balls')) s+=[[80,140,'#d8323c'],[124,150,'#f5c451'],[100,92,'#8fd3ff'],[60,196,'#f5c451'],[146,198,'#d8323c'],[110,190,'#ff8fb1']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="8" fill="${c}" stroke="#111" stroke-width="2"/><circle cx="${x-3}" cy="${y-3}" r="2" fill="#fff"/>`).join('');
+  if(has('lights')) s+='<g class="lights">'+[[70,124,'#ff5c5c'],[92,132,'#ffe066'],[116,128,'#7cf0a0'],[136,118,'#8fd3ff'],[52,186,'#ffe066'],[78,196,'#ff5c5c'],[104,200,'#8fd3ff'],[130,196,'#ffe066'],[154,184,'#ff8fb1'],[88,72,'#ffe066'],[112,70,'#ff5c5c']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}"/>`).join('')+'</g>';
+  if(has('star')) s+='<path class="star" d="M100,2 L107,18 L124,19 L111,30 L115,47 L100,38 L85,47 L89,30 L76,19 L93,18 Z" fill="#f5c451" stroke="#b8861d" stroke-width="3" stroke-linejoin="round"/>';
+  if(has('gifts')) s+='<rect x="20" y="222" width="44" height="34" fill="#d8323c" stroke="#111" stroke-width="3"/><path d="M42,222v34M20,238h44" stroke="#f5c451" stroke-width="5"/><rect x="136" y="230" width="40" height="26" fill="#8fd3ff" stroke="#111" stroke-width="3"/><path d="M156,230v26" stroke="#fff" stroke-width="5"/><rect x="66" y="238" width="28" height="18" fill="#f5c451" stroke="#111" stroke-width="3"/>';
+  return s;
+}
+const ITEM_ART={
+  fish:'<path d="M14,40 Q40,14 66,36 L84,22 L80,40 L84,58 L66,44 Q40,66 14,40 Z" fill="#f2a55a" stroke="#111" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="36" r="3" fill="#111"/>',
+  ginger:'<circle cx="50" cy="22" r="13" fill="#c27a3a" stroke="#111" stroke-width="3"/><path d="M36,34 Q50,30 64,34 L80,42 Q82,50 72,50 L64,48 L70,78 Q64,84 56,78 L50,62 L44,78 Q36,84 30,78 L36,48 L28,50 Q18,50 20,42 Z" fill="#c27a3a" stroke="#111" stroke-width="3" stroke-linejoin="round"/><circle cx="45" cy="20" r="2" fill="#111"/><circle cx="55" cy="20" r="2" fill="#111"/><path d="M50,44v0M50,54v0" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',
+  milk:'<path d="M26,28 H66 V70 Q66,82 54,82 H38 Q26,82 26,70 Z" fill="#fff" stroke="#111" stroke-width="3"/><path d="M66,38 Q82,40 80,54 Q78,64 66,62" fill="none" stroke="#111" stroke-width="3"/><path d="M28,36 H64" stroke="#e9d9c0" stroke-width="6"/><path d="M38,20 q4,-6 0,-12 M52,20 q4,-6 0,-12" fill="none" stroke="#bbb" stroke-width="3" stroke-linecap="round"/>'
+};
+const FOODS=[
+  {id:'fish',n:'小鱼干',d:'饱食 +25',food:25,joy:4,energy:0,cost:0},
+  {id:'ginger',n:'姜饼人',d:'饱食 +15 开心 +12',food:15,joy:12,energy:0,cost:3},
+  {id:'milk',n:'热牛奶',d:'饱食 +12 精力 +12',food:12,joy:4,energy:12,cost:2}
+];
+const SHOP=[
+  {id:'santa',k:'hat',n:'圣诞帽',p:0},{id:'antler',k:'hat',n:'驯鹿角',p:30},{id:'elf',k:'hat',n:'小精灵帽',p:40},{id:'top',k:'hat',n:'雪人礼帽',p:55},{id:'bow',k:'hat',n:'粉色蝴蝶结',p:20},
+  {id:'scarf',k:'neck',n:'红围巾',p:20},{id:'bell',k:'neck',n:'铃铛项圈',p:15},{id:'green',k:'neck',n:'绿围巾',p:25},
+  {id:'star',k:'decor',n:'树顶星星',p:0},{id:'lights',k:'decor',n:'彩灯',p:25},{id:'balls',k:'decor',n:'彩球',p:15},{id:'garland',k:'decor',n:'金色彩带',p:12},{id:'gifts',k:'decor',n:'树下礼物',p:30},{id:'stock',k:'decor',n:'壁炉袜子',p:18}
+];
+
+/* ---------- sound ---------- */
+let ac=null;
+function beep(notes){if(S.mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;for(const [f,d] of notes){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.8}}catch(e){}}
+const SND={meow:[[880,.08],[660,.18]],eat:[[400,.06],[500,.06],[420,.06]],coin:[[988,.08],[1319,.16]],bad:[[200,.2]],lvl:[[523,.1],[659,.1],[784,.1],[1047,.25]],jingle:[[659,.12],[659,.12],[659,.24],[659,.12],[659,.12],[659,.24],[659,.12],[784,.12],[523,.12],[587,.12],[659,.3]]};
+
+/* ---------- state ---------- */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function norm(o){const s=Object.assign({},DEF,JSON.parse(JSON.stringify(o||{})));s.owned=Array.isArray(s.owned)?s.owned:['santa'];s.decor=Array.isArray(s.decor)?s.decor:[];return s}
+function decay(){
+  const now=Date.now();let h=(now-(S.t||now))/36e5;S.t=now;if(h<=0)return;h=Math.min(h,72);
+  if(S.sleep){S.energy=clamp(S.energy+h*25);S.food=clamp(S.food-h*3,5);if(S.energy>=100){S.sleep=false;}}
+  else{S.food=clamp(S.food-h*6,5);S.joy=clamp(S.joy-h*5,5);S.energy=clamp(S.energy-h*4,5)}
+}
+function calcMood(){
+  if(S.sleep)return 'sleep';
+  if(tmpMood)return tmpMood;
+  if(S.food<25)return 'hungry';
+  if(S.energy<20)return 'tired';
+  if(S.joy<30)return 'sad';
+  return 'happy';
+}
+const LINES={
+  happy:['喵！今天也超开心～','圣诞节快到啦，我想要小鱼干礼物！','摸摸我的肚子嘛','窗外在下雪耶','我最喜欢你啦','要不要一起玩接礼物？','我的帽子好看吗？'],
+  hungry:['肚子咕咕叫了…','想吃小鱼干…','饿饿，饭饭'],
+  sad:['陪我玩一下嘛…','你是不是忘了我…','好无聊喵'],
+  tired:['好困…想睡觉','眼睛快睁不开了…'],
+  sleep:['呼…呼…','（梦到了好多小鱼干）']
+};
+const LV_LINES=['我们是好朋友了！','以后每天都要来看我哦','你是世界上最好的铲屎官','我会一直等你回来的','这是我过得最开心的圣诞节！'];
+
+/* ---------- save ---------- */
+let dbRef=null,saving=false,again=false,saveT=0;
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(now){
+  S.savedAt=Date.now();saveLocal();
+  if(!dbRef)return;
+  clearTimeout(saveT);saveT=setTimeout(push,now?0:1200);
+}
+async function push(){
+  if(saving){again=true;return}
+  saving=true;
+  try{await dbRef.set(JSON.parse(JSON.stringify(S)));$('saveTxt').textContent='进度已自动保存到你的账号'}catch(e){$('saveTxt').textContent='云端保存失败，先存在本浏览器'}
+  saving=false;if(again){again=false;push()}
+}
+async function cloud(){
+  try{
+    if(!window.claude?.use)return;
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    const ref=db.doc('data/users/'+id+'/save');
+    const snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
+    dbRef=ref;
+    if(snap.exists){const r=snap.data();if((r.savedAt||0)>(S.savedAt||0)){S=norm(r);decay();draw(true);toast('已读取你的云端进度')}else save(true)}
+    else if(!snap.metadata?.fromCache) save(true);
+    $('saveTxt').textContent='进度已自动保存到你的账号';
+  }catch(e){}
+}
+
+/* ---------- ui ---------- */
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+let bubT=0;
+function say(t,ms=2800){const b=$('bubble');b.textContent=t;b.classList.remove('hide');clearTimeout(bubT);bubT=setTimeout(()=>b.classList.add('hide'),ms)}
+function fx(txt,color='#fff',x,y){const st=$('stage'),r=st.getBoundingClientRect(),e=document.createElement('div');e.className='fx';e.textContent=txt;e.style.color=color;e.style.fontSize='24px';e.style.left=(x??r.width/2-20+(Math.random()*80-40))+'px';e.style.top=(y??r.height*.35+Math.random()*30)+'px';st.appendChild(e);setTimeout(()=>e.remove(),1300)}
+function heart(x,y){const st=$('stage'),r=st.getBoundingClientRect(),e=document.createElement('div');e.className='fx';e.innerHTML='<svg width="30" height="28" viewBox="0 0 30 28"><path d="M15,26 C-6,12 4,-4 15,7 C26,-4 36,12 15,26 Z" fill="#ff6b8b" stroke="#fff" stroke-width="2"/></svg>';e.style.left=((x??r.width/2)-15+Math.random()*30-15)+'px';e.style.top=((y??r.height*.45)-14)+'px';st.appendChild(e);setTimeout(()=>e.remove(),1300)}
+function anim(c){const b=$('bi');b.classList.remove('squish','jump');void b.offsetWidth;b.classList.add(c);setTimeout(()=>b.classList.remove(c),800)}
+function setTmp(m,ms){tmpMood=m;clearTimeout(tmpTimer);tmpTimer=setTimeout(()=>{tmpMood='';draw()},ms);}
+
+let lastKey='';
+function draw(force){
+  mood=calcMood();
+  const key=mood+S.hat+S.neck;
+  if(force||key!==lastKey){$('biSvg').innerHTML=biSVG(mood,S.hat,S.neck);lastKey=key}
+  $('bi').classList.toggle('eat',eating);
+  $('stage').classList.toggle('sleep',S.sleep);
+  $('tree').innerHTML=treeSVG(S.decor);
+  $('stock').style.display=S.decor.includes('stock')?'':'none';
+  $('coins').textContent=S.coins;
+  const bars=[['饱食',S.food,'#f2a55a'],['开心',S.joy,'#ff6b8b'],['精力',S.energy,'#8fd3ff']];
+  $('bars').innerHTML=bars.map(([n,v,c])=>`<div class="bar"><div class="l"><span>${n}</span><b>${Math.round(v)}</b></div><div class="t"><div class="f" style="width:${v}%;background:${c}"></div></div></div>`).join('');
+  const need=S.lv*30;$('lvTxt').textContent='亲密度 Lv.'+S.lv;$('xpTxt').textContent=S.xp+'/'+need;$('lvF').style.width=(S.xp/need*100)+'%';
+  $('aSleep').firstChild.textContent=S.sleep?'叫醒':'睡觉';
+  for(const id of['aFeed','aPet','aPlay'])$(id).disabled=S.sleep;
+  $('bGame').disabled=S.sleep;
+  $('bSign').textContent=S.sign===today()?'今天已领取':'每日礼物';
+  $('bSign').disabled=S.sign===today();
+  $('mute').textContent=S.mute?'静':'声';
+  countdown();
+}
+function countdown(){
+  const n=new Date(),y=n.getFullYear();let x=new Date(y,11,25);
+  if(n.getMonth()===11&&n.getDate()===25){$('cd').textContent='圣诞快乐！bi 给你写了一封信';$('cd').style.cursor='pointer';return}
+  if(n>x)x=new Date(y+1,11,25);
+  const d=Math.ceil((x-new Date(y,n.getMonth(),n.getDate()))/864e5);
+  $('cd').textContent='距离圣诞节还有 '+d+' 天';
+}
+function xp(n){
+  S.xp+=n;let up=false;while(S.xp>=S.lv*30){S.xp-=S.lv*30;S.lv++;up=true}
+  if(up){beep(SND.lvl);S.coins+=10;toast('亲密度升到 Lv.'+S.lv+'！奖励 10 铃铛币');say(LV_LINES[(S.lv-2)%LV_LINES.length],3500);anim('jump')}
+}
+function act(){decay();}
+
+/* actions */
+let petCd=0;
+function pet(e){
+  if(S.sleep){say('嘘…bi 在睡觉');return}
+  const now=Date.now();
+  const st=$('stage').getBoundingClientRect();
+  heart(e?.clientX?e.clientX-st.left:undefined,e?.clientY?e.clientY-st.top:undefined);
+  anim('squish');
+  if(now-petCd<350)return;petCd=now;
+  act();S.joy=clamp(S.joy+5);xp(1);beep(SND.meow);
+  setTmp('smile',1500);
+  if(Math.random()<.35)say(['喵～','咕噜咕噜…','再摸一下！','好舒服喵','嘿嘿'][Math.floor(Math.random()*5)]);
+  draw();save();
+}
+function feed(f){
+  act();
+  if(S.food>=96){say('吃不下啦，肚子圆滚滚的');closeAll();return}
+  if(S.coins<f.cost){toast('铃铛币不够啦，去玩接礼物吧');return}
+  S.coins-=f.cost;S.food=clamp(S.food+f.food);S.joy=clamp(S.joy+f.joy);S.energy=clamp(S.energy+f.energy);xp(3);
+  closeAll();eating=true;tmpMood='happy';draw(true);beep(SND.eat);
+  fx('+'+f.food+' 饱食','#ffcf8a');
+  setTimeout(()=>{eating=false;tmpMood='';setTmp('smile',1500);say(f.id==='fish'?'小鱼干最好吃了！':f.id==='ginger'?'姜饼人甜甜的～':'暖呼呼的牛奶～');draw()},1500);
+  save();
+}
+function play(){
+  act();
+  if(S.energy<15){say('太累了…让我睡一会儿嘛');return}
+  S.joy=clamp(S.joy+18);S.energy=clamp(S.energy-10);S.food=clamp(S.food-5,5);xp(4);
+  anim('jump');beep(SND.meow);setTmp('happy',1200);
+  for(let i=0;i<3;i++)setTimeout(()=>heart(),i*150);
+  say(['追毛线球！','抓到你啦！','再来再来！','看我的猫猫跳！'][Math.floor(Math.random()*4)]);
+  draw();save();
+}
+function sleep(){
+  act();
+  if(S.sleep){S.sleep=false;say(S.energy>70?'睡饱啦！早上好喵':'唔…还有点困…');beep(SND.meow)}
+  else{if(S.energy>90){say('我还不困呢！');return}S.sleep=true;say('晚安…',1800)}
+  draw(true);save();
+}
+function sign(){
+  act();if(S.sign===today())return;
+  const y=new Date();y.setDate(y.getDate()-1);const yk=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+  S.streak=S.sign===yk?S.streak+1:1;S.sign=today();
+  const g=10+Math.min(S.streak-1,6)*2;S.coins+=g;xp(5);beep(SND.coin);
+  msg('今日礼物','<p style="font-size:18px">bi 从圣诞袜里叼出了 <b>'+g+'</b> 枚铃铛币！</p><p>已经连续来看 bi <b>'+S.streak+'</b> 天啦。连续越久，礼物越多。</p>',[['收下','p',closeAll]]);
+  anim('jump');draw();save();
+}
+
+/* modals */
+function open(id){$(id).classList.add('on')}
+function closeAll(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'))}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeAll()}));
+function msg(t,html,btns){
+  $('msgT').firstChild.textContent=t;$('msgB').innerHTML=html;const r=$('msgR');r.innerHTML='';
+  for(const [txt,cls,fn] of btns){const b=document.createElement('button');b.textContent=txt;if(cls)b.className=cls;b.onclick=fn;r.appendChild(b)}
+  open('mMsg');
+}
+function renderFeed(){
+  $('feedList').innerHTML=FOODS.map((f,i)=>`<button data-f="${i}"><svg viewBox="0 0 100 90">${ITEM_ART[f.id]}</svg><b>${f.n}</b><small>${f.d}</small><small>${f.cost?f.cost+' 铃铛币':'免费'}</small></button>`).join('');
+}
+$('feedList').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)feed(FOODS[+b.dataset.f])});
+function itemArt(it){
+  if(it.k==='hat')return `<svg viewBox="40 -6 130 110">${HATS[it.id]}</svg>`;
+  if(it.k==='neck')return `<svg viewBox="36 120 130 64">${NECKS[it.id]}</svg>`;
+  if(it.id==='stock')return '<svg viewBox="76 6 30 46"><path d="M86 14v22h10v8c0 6-12 8-14 2l-2-4 0-28z" fill="#d8323c" stroke="#fff" stroke-width="2"/><rect x="84" y="12" width="14" height="7" fill="#fff"/></svg>';
+  return `<svg viewBox="0 0 200 260">${treeSVG(['star',it.id])}</svg>`;
+}
+function renderShop(){
+  for(const [k,el] of [['hat','gHat'],['neck','gNeck'],['decor','gDecor']]){
+    $(el).innerHTML=SHOP.filter(i=>i.k===k).map(i=>{
+      const own=k==='decor'?S.decor.includes(i.id)||S.owned.includes(i.id):S.owned.includes(i.id);
+      const on=k==='decor'?S.decor.includes(i.id):S[k]===i.id;
+      const lbl=!own?`<span class="coin"></span> ${i.p}`:(k==='decor'?(on?'已摆上（收起）':'摆上'):(on?'戴着（摘下）':'戴上'));
+      return `<div class="item${on?' on':''}">${itemArt(i)}<span class="n">${i.n}</span><button data-s="${i.id}" class="${own?(on?'own':'wear'):''}" style="display:flex;gap:6px;align-items:center;justify-content:center">${lbl}</button></div>`}).join('');
+  }
+}
+$('mShop').addEventListener('click',e=>{
+  const b=e.target.closest('[data-s]');if(!b)return;const it=SHOP.find(i=>i.id===b.dataset.s);
+  const own=S.owned.includes(it.id)||(it.k==='decor'&&S.decor.includes(it.id));
+  if(!own){if(S.coins<it.p){toast('还差 '+(it.p-S.coins)+' 枚铃铛币');return}S.coins-=it.p;S.owned.push(it.id);beep(SND.coin);toast('买到了「'+it.n+'」！');
+    if(it.k==='decor')S.decor.push(it.id);else S[it.k]=it.id;xp(2)}
+  else if(it.k==='decor'){S.decor=S.decor.includes(it.id)?S.decor.filter(x=>x!==it.id):[...S.decor,it.id]}
+  else S[it.k]=S[it.k]===it.id?'':it.id;
+  if(it.k!=='decor'){setTmp('smile',1500);say(S[it.k]?'好看吗？好看吗？':'凉快多了～')}
+  draw();renderShop();save();
+});
+
+/* ---------- catch game ---------- */
+const cv=$('cv'),cx=cv.getContext('2d');
+let G=null,biImg=new Image(),raf=0;
+function gImg(){biImg.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(biSVG('happy',S.hat,S.neck))}
+function startGame(){
+  if(S.sleep)return;act();
+  if(S.energy<10){say('太累了，先睡一觉吧');return}
+  gImg();$('game').classList.add('on');$('gOver').classList.remove('on');
+  const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);cv.width=r.width*dpr;cv.height=r.height*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  G={w:r.width,h:r.height,x:r.width/2,tx:r.width/2,items:[],score:0,left:30,last:performance.now(),spawn:0,flash:0,keys:{}};
+  $('gScore').textContent=0;$('gTime').textContent=30;beep(SND.jingle);
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+}
+function endGame(){
+  cancelAnimationFrame(raf);const sc=Math.max(0,G.score);G.over=true;
+  S.coins+=sc;S.games++;S.joy=clamp(S.joy+15);S.energy=clamp(S.energy-8,5);S.food=clamp(S.food-6,5);xp(5+Math.floor(sc/5));
+  const rec=sc>S.best;if(rec)S.best=sc;
+  $('gBig').textContent='+'+sc;
+  $('gMsg').innerHTML='获得 <b>'+sc+'</b> 枚铃铛币'+(rec?'，新纪录！':'。最高纪录 '+S.best)+'<br>bi 玩得好开心！';
+  $('gOver').classList.add('on');beep(SND.lvl);draw();save(true);
+}
+function drawItem(it){
+  cx.save();cx.translate(it.x,it.y);cx.rotate(it.r);
+  if(it.t==='gift'){cx.fillStyle=it.c;cx.fillRect(-16,-14,32,28);cx.fillStyle='#f5c451';cx.fillRect(-3,-14,6,28);cx.fillRect(-16,-3,32,6);cx.beginPath();cx.ellipse(-6,-17,6,4,-.5,0,7);cx.ellipse(6,-17,6,4,.5,0,7);cx.fill();cx.strokeStyle='#111';cx.lineWidth=2;cx.strokeRect(-16,-14,32,28)}
+  else if(it.t==='fish'){cx.fillStyle='#f2a55a';cx.strokeStyle='#111';cx.lineWidth=2;cx.beginPath();cx.moveTo(-18,0);cx.quadraticCurveTo(0,-14,12,-2);cx.lineTo(20,-10);cx.lineTo(18,0);cx.lineTo(20,10);cx.lineTo(12,2);cx.quadraticCurveTo(0,14,-18,0);cx.fill();cx.stroke();cx.fillStyle='#111';cx.beginPath();cx.arc(-10,-2,2,0,7);cx.fill()}
+  else if(it.t==='bell'){cx.fillStyle='#f5c451';cx.strokeStyle='#111';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,14,0,7);cx.fill();cx.stroke();cx.beginPath();cx.moveTo(-8,3);cx.lineTo(8,3);cx.moveTo(0,3);cx.lineTo(0,10);cx.stroke()}
+  else{cx.fillStyle='#2b2b2b';cx.beginPath();cx.moveTo(-14,4);cx.lineTo(-8,-12);cx.lineTo(8,-14);cx.lineTo(16,0);cx.lineTo(6,14);cx.lineTo(-10,12);cx.closePath();cx.fill();cx.fillStyle='#555';cx.fillRect(-4,-6,6,4)}
+  cx.restore();
+}
+function loop(now){
+  const dt=Math.min((now-G.last)/1000,.05);G.last=now;G.left-=dt;
+  if(G.left<=0){$('gTime').textContent=0;endGame();return}
+  $('gTime').textContent=Math.ceil(G.left);
+  if(G.keys.ArrowLeft)G.tx-=420*dt;if(G.keys.ArrowRight)G.tx+=420*dt;
+  G.tx=clamp(G.tx,40,G.w-40);G.x+=(G.tx-G.x)*Math.min(1,dt*14);
+  const speedUp=1+(30-G.left)/25;
+  G.spawn-=dt;if(G.spawn<=0){G.spawn=.55/speedUp;const r=Math.random();G.items.push({x:20+Math.random()*(G.w-40),y:-20,v:(120+Math.random()*80)*speedUp,r:0,vr:Math.random()*2-1,t:r<.42?'gift':r<.68?'fish':r<.78?'bell':'coal',c:['#d8323c','#2f8a52','#8fd3ff','#ff8fb1'][Math.floor(Math.random()*4)]})}
+  cx.clearRect(0,0,G.w,G.h);
+  // snow bg
+  cx.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<40;i++){const sx=(i*97+now*.02*(1+i%3))%G.w,sy=(i*53+now*.04*(1+i%2))%G.h;cx.fillRect(sx,sy,2.5,2.5)}
+  const bw=Math.min(110,G.w*.26),bh=bw*1.02,by=G.h-bh-8;
+  for(const it of G.items){it.y+=it.v*dt;it.r+=it.vr*dt;drawItem(it);
+    if(!it.hit&&it.y>by+bh*.15&&it.y<by+bh*.7&&Math.abs(it.x-G.x)<bw*.45){it.hit=true;
+      const pts=it.t==='gift'?2:it.t==='bell'?3:it.t==='fish'?1:-3;G.score+=pts;G.pop={t:pts>0?'+'+pts:''+pts,x:it.x,y:by,a:1,c:pts>0?'#f5c451':'#ff5c5c'};
+      if(pts<0){G.flash=.3;beep(SND.bad)}else beep(SND.coin);$('gScore').textContent=G.score}}
+  G.items=G.items.filter(i=>!i.hit&&i.y<G.h+30);
+  if(biImg.complete&&biImg.naturalWidth){const sq=G.flash>0?.85:1;cx.drawImage(biImg,G.x-bw/2,by+bh*(1-sq),bw,bh*sq)}
+  cx.fillStyle='#f5c451';cx.font='bold 18px "ZCOOL KuaiLe",sans-serif';cx.textAlign='center';cx.fillText('bi',G.x,G.h-2);
+  if(G.pop&&G.pop.a>0){cx.globalAlpha=G.pop.a;cx.fillStyle=G.pop.c;cx.font='bold 26px system-ui';cx.fillText(G.pop.t,G.pop.x,G.pop.y-(1-G.pop.a)*40);cx.globalAlpha=1;G.pop.a-=dt*1.5}
+  if(G.flash>0){G.flash-=dt;cx.fillStyle='rgba(255,60,60,.15)';cx.fillRect(0,0,G.w,G.h)}
+  raf=requestAnimationFrame(loop);
+}
+cv.addEventListener('pointerdown',e=>{if(G){G.tx=e.offsetX}});
+cv.addEventListener('pointermove',e=>{if(G&&(e.buttons||e.pointerType!=='mouse'||true))G.tx=e.offsetX});
+addEventListener('keydown',e=>{if(G&&$('game').classList.contains('on')&&/Arrow(Left|Right)/.test(e.key)){G.keys[e.key]=true;e.preventDefault()}});
+addEventListener('keyup',e=>{if(G)G.keys[e.key]=false});
+$('gQuit').onclick=()=>{cancelAnimationFrame(raf);if(G&&!G.over&&G.score>0){endGame()}else{$('game').classList.remove('on')}};
+$('gBack').onclick=()=>{$('game').classList.remove('on');say(G&&G.score>10?'我接得好厉害吧！':'下次一定接更多！')};
+$('gAgain').onclick=startGame;
+
+/* ---------- letter ---------- */
+function letter(){
+  msg('bi 的圣诞信','<div class="letter">亲爱的你：\n\n圣诞快乐喵！\n谢谢你每天来喂我小鱼干、摸摸我的肚子、陪我接礼物。\n窗外下了好大的雪，可是小屋里一点也不冷，因为你在。\n新的一年也要一直一起玩哦！\n\n—— 永远圆滚滚的 bi\n（附赠 50 枚铃铛币）</div>',[['抱抱 bi','p',()=>{closeAll();anim('jump');for(let i=0;i<6;i++)setTimeout(()=>heart(),i*120)}]]);
+  if(!S.letter){S.letter=true;S.coins+=50;save();draw()}
+}
+$('cd').addEventListener('click',()=>{const n=new Date();if(n.getMonth()===11&&n.getDate()===25)letter()});
+
+/* ---------- wire ---------- */
+$('bi').addEventListener('click',pet);
+$('bi').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pet()}});
+$('aPet').onclick=()=>pet();
+$('aFeed').onclick=()=>{renderFeed();open('mFeed')};
+$('aPlay').onclick=play;
+$('aSleep').onclick=sleep;
+$('bGame').onclick=startGame;
+$('bShop').onclick=()=>{renderShop();open('mShop')};
+$('bSign').onclick=sign;
+$('mute').onclick=()=>{S.mute=!S.mute;draw();save();if(!S.mute)beep(SND.meow)};
+$('bReset').onclick=()=>msg('重新开始？','<p>bi 的等级、铃铛币和装扮都会清空，从头养起。确定吗？</p>',[['再想想','',closeAll],['确定重来','p',()=>{S=norm({});S.t=Date.now();closeAll();draw(true);save(true);say('初次见面，我是 bi！')}]]);
+
+// snow in window
+$('snow').innerHTML=Array.from({length:22},(_,i)=>`<i class="flake" style="left:${Math.random()*100}%;animation-duration:${4+Math.random()*5}s;animation-delay:${-Math.random()*8}s;transform:scale(${.5+Math.random()})"></i>`).join('');
+
+function start(d){
+  let local=null;try{local=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  const first=!local&&!(d&&d.t);
+  S=norm(d&&d.t?d:local);
+  decay();draw(true);
+  window.claude?.hot?.snapshot?.(()=>S);
+  if(first)setTimeout(()=>say('初次见面，我是 bi！请多多关照喵～',3800),600);
+  else{const m=calcMood();setTimeout(()=>say(m==='hungry'?'你终于来啦…我好饿':m==='sleep'?'呼…呼…':'你回来啦！想你喵～',3200),600)}
+  setInterval(()=>{decay();draw();saveLocal()},5000);
+  setInterval(()=>{if(!S.sleep&&!$('game').classList.contains('on')&&Math.random()<.5){const l=LINES[calcMood()]||LINES.happy;say(l[Math.floor(Math.random()*l.length)])}},14000);
+  setInterval(()=>save(),60000);
+  addEventListener('visibilitychange',()=>{if(document.hidden){decay();save(true)}else{decay();draw()}});
+  cloud();
+}
+const hot=window.claude?.hot;
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
