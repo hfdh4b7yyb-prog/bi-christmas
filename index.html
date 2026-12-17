@@ -60,8 +60,8 @@ h1 b{color:var(--gold);font-weight:400}
 @keyframes jump{40%{transform:translateY(-22%) scale(.96,1.05)}80%{transform:translateY(0) scale(1.08,.92)}}
 .bi.eat .mouth{animation:chomp .3s infinite}
 @keyframes chomp{50%{transform:scaleY(.5)}}
-.mouth{transform-origin:102px 108px;transform-box:view-box}
-.tag{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);background:var(--gold);color:#4a0f1c;font-family:var(--fun);font-size:22px;line-height:1;padding:5px 16px 7px;border-radius:8px;box-shadow:0 3px 0 #b8861d;pointer-events:none}
+.mouth{transform-origin:100px 124px;transform-box:view-box}
+.tag{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);background:var(--gold);color:#4a0f1c;font-family:var(--fun);font-size:22px;line-height:1;padding:5px 16px 7px;border-radius:8px;box-shadow:0 3px 0 #b8861d;pointer-events:none}
 .bubble{position:absolute;left:50%;bottom:100%;width:max-content;transform:translateX(-50%);background:#fff;color:#2a0a10;padding:8px 14px;border-radius:16px;font-size:16px;max-width:min(80%,320px);text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.2);transition:opacity .3s;pointer-events:none;z-index:4}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
 .bubble.hide{opacity:0}
@@ -237,26 +237,43 @@ const NECKS={
   bell:'<path d="M50,134 Q100,150 152,134" fill="none" stroke="#d8323c" stroke-width="7" stroke-linecap="round"/><circle cx="101" cy="150" r="11" fill="#f5c451" stroke="#111" stroke-width="4"/><path d="M95,152 H107 M101,152 V160" stroke="#111" stroke-width="3"/>',
   green:'<path d="M44,134 Q100,152 158,134 L160,148 Q100,166 42,148 Z" fill="#2f8a52" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M66,146 L72,150 M92,151 L98,155 M118,150 L124,148 M140,144 L146,142" stroke="#f5c451" stroke-width="4"/>'
 };
+const HEAD='M30,95 C30,58 62,40 100,40 C138,40 170,58 170,95 C170,128 140,148 100,148 C60,148 30,128 30,95 Z';
+const capY=(x,o)=>{const t=(x-20)/160;return 80+o-36*t*(1-t)};
+const CAP=(()=>{let sc='',dots='';for(let x=24;x<=176;x+=11)sc+=`<circle cx="${x}" cy="${capY(x,0).toFixed(1)}" r="6.5"/>`;
+  for(const [x,y] of [[52,58],[74,48],[98,46],[122,50],[146,58],[64,68],[88,60],[112,60],[136,66],[160,74],[40,72]])dots+=`<circle cx="${x}" cy="${y}" r="2.6"/>`;
+  return `<g clip-path="url(#hc)"><path d="M20,90 Q100,72 180,90 L180,0 L20,0 Z" fill="#c8e68a"/><g fill="#ee7fae">${sc}</g><path d="M20,80 Q100,62 180,80 L180,0 L20,0 Z" fill="#ee7fae"/><g fill="#fff">${dots}</g><path d="M20,90 Q100,72 180,90" fill="none" stroke="#111" stroke-width="4"/></g>`})();
+const SKIRT=(()=>{let sc='',hem='',dots='';for(let x=60;x<=140;x+=10)sc+=`<circle cx="${x}" cy="${160-((x-100)**2)/400}" r="5.5"/>`;
+  for(let x=56;x<=144;x+=11)hem+=`<circle cx="${x}" cy="${187}" r="6"/>`;
+  for(const [x,y] of [[66,174],[84,168],[100,178],[118,168],[134,174],[76,182],[124,182]])dots+=`<circle cx="${x}" cy="${y}" r="2.4"/>`;
+  return `<g fill="#fff" stroke="#111" stroke-width="3">${hem}</g><path d="M60,140 L140,140 L140,162 L146,186 Q100,192 54,186 L60,162 Z" fill="#c8e68a" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M57,166 Q100,158 143,166 L146,186 Q100,192 54,186 Z" fill="#ee7fae"/><g fill="#c8e68a">${sc}</g><g fill="#fff">${dots}</g><path d="M60,140 L60,162 L54,186 Q100,192 146,186 L140,162 L140,140" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/><rect x="76" y="140" width="48" height="16" fill="#fff" stroke="#111" stroke-width="3.5"/>`})();
 function biSVG(m,hat,neck){
   const eyes=m==='sleep'
-    ?'<path d="M78,80 Q86,88 94,80 M112,78 Q120,86 128,78" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>'
-    :'<circle cx="86" cy="80" r="7.5" fill="#111"/><circle cx="120" cy="78" r="7.5" fill="#111"/><circle cx="88.5" cy="77" r="2.6" fill="#fff"/><circle cx="122.5" cy="75" r="2.6" fill="#fff"/>';
-  const brows=(m==='hungry'||m==='sad'||m==='tired')?'<path d="M78,64 L91,69 M128,62 L116,68" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>':'<path d="M108,58 l4,6 M116,56 l3,6" stroke="#111" stroke-width="3" stroke-linecap="round"/>';
+    ?'<path d="M68,106 Q76,114 84,106 M116,106 Q124,114 132,106" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>'
+    :'<ellipse cx="76" cy="106" rx="6.5" ry="7.5" fill="#111"/><ellipse cx="124" cy="106" rx="6.5" ry="7.5" fill="#111"/><circle cx="78.2" cy="103" r="2.4" fill="#fff"/><circle cx="126.2" cy="103" r="2.4" fill="#fff"/>';
+  const sadish=m==='hungry'||m==='sad'||m==='tired';
+  const brows=sadish?'<path d="M66,97 L80,91 M134,97 L120,91" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>':'';
+  const omega='<path d="M80,118 q4,-3 7,1 c2,9 11,9 13,1 c2,8 11,8 13,-1 q3,-4 7,-1" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+  const blush='<ellipse cx="62" cy="122" rx="9" ry="5" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="122" rx="9" ry="5" fill="#ff9aa8" opacity=".7"/>';
   let mouth;
-  if(m==='smile') mouth='<path d="M88,98 c4,8 10,8 14,0 c4,8 10,8 14,0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><ellipse cx="74" cy="96" rx="9" ry="5" fill="#ff9aa8" opacity=".7"/><ellipse cx="132" cy="94" rx="9" ry="5" fill="#ff9aa8" opacity=".7"/>';
-  else if(m==='sleep') mouth='<path d="M94,100 q8,6 16,0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>';
-  else if(m==='hungry'||m==='sad'||m==='tired') mouth='<path d="M88,106 c4,-6 8,-6 10,0 c3,-6 8,-6 10,0 c3,-6 8,-6 10,0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>'+(m!=='tired'?'<path d="M82,90 q-4,10 0,14 q4,-4 0,-14 Z M124,88 q-4,10 0,14 q4,-4 0,-14 Z" fill="#8fd3ff" stroke="#3b7bbf" stroke-width="2"/>':'');
-  else mouth='<g class="mouth"><path d="M89,104 C97,101 109,101 117,102 C121,112 121,122 115,128 C107,124 99,124 91,128 C85,122 85,112 89,104 Z" fill="#ee8a8a" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M84,98 c3,-6 9,-6 10,1 c2,-7 11,-7 12,0 c1,-7 10,-7 11,-1 c2,-5 7,-4 7,1" fill="#fff" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  if(m==='smile') mouth=omega+blush;
+  else if(m==='sleep') mouth='<path d="M92,122 q8,6 16,0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>';
+  else if(sadish) mouth='<path d="M84,126 c4,-6 8,-6 10,0 c3,-6 8,-6 10,0 c3,-6 8,-6 10,0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>'+(m!=='tired'?'<path d="M72,116 q-4,10 0,14 q4,-4 0,-14 Z M128,116 q-4,10 0,14 q4,-4 0,-14 Z" fill="#8fd3ff" stroke="#3b7bbf" stroke-width="2"/>':'');
+  else if(eating) mouth='<g class="mouth"><ellipse cx="100" cy="124" rx="9" ry="8" fill="#ee8a8a" stroke="#111" stroke-width="4"/></g>';
+  else mouth=omega;
   return `<svg viewBox="0 0 200 205" xmlns="http://www.w3.org/2000/svg">
-<defs><clipPath id="bc"><path d="${BODY}"/></clipPath></defs>
-<ellipse cx="100" cy="196" rx="60" ry="7" fill="#000" opacity=".22"/>
-<path d="${BODY}" fill="#fff"/>
-<g clip-path="url(#bc)"><path d="M20,10 L106,14 C112,40 106,62 92,70 C72,80 44,84 20,90 Z" fill="#d9a088"/></g>
-<path d="${BODY}" fill="none" stroke="#111" stroke-width="4.5" stroke-linejoin="round"/>
-<path d="M84,188 Q86,180 82,176 M116,188 Q114,180 118,176" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
-<path d="M44,140 C38,124 46,112 58,116 C66,120 66,132 62,142" fill="#fff" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M156,140 C162,124 154,112 142,116 C134,120 134,132 138,142" fill="#fff" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-${eyes}${brows}${mouth}${neck?NECKS[neck]||'':''}${hat?HATS[hat]||'':''}</svg>`;
+<defs><clipPath id="hc"><path d="${HEAD}"/></clipPath></defs>
+<ellipse cx="100" cy="198" rx="56" ry="6" fill="#000" opacity=".22"/>
+<ellipse cx="84" cy="192" rx="10" ry="7" fill="#fff" stroke="#111" stroke-width="4"/><ellipse cx="116" cy="192" rx="10" ry="7" fill="#fff" stroke="#111" stroke-width="4"/>
+<path d="M62,146 C48,150 46,170 52,176 C56,180 62,176 62,170 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+<path d="M138,146 C152,150 154,170 148,176 C144,180 138,176 138,170 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+${SKIRT}
+<path d="M44,66 L58,24 L90,44 Z" fill="#d9a088" stroke="#111" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M110,44 L144,22 L156,66 Z" fill="#fff" stroke="#111" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="${HEAD}" fill="#fff"/>
+<g clip-path="url(#hc)"><path d="M20,86 L102,76 C104,100 92,118 66,124 C50,128 34,128 20,126 Z" fill="#d9a088"/></g>
+${CAP}
+<path d="${HEAD}" fill="none" stroke="#111" stroke-width="4.5"/>
+${eyes}${brows}${mouth}${neck?'<g transform="translate(100,147) scale(.72) translate(-101,-143)">'+(NECKS[neck]||'')+'</g>':''}${hat?'<g transform="translate(0,'+(hat==='bow'?6:-6)+')">'+(HATS[hat]||'')+'</g>':''}</svg>`;
 }
 function treeSVG(d){
   const has=k=>d.includes(k);
@@ -401,7 +418,7 @@ function setTmp(m,ms){tmpMood=m;clearTimeout(tmpTimer);tmpTimer=setTimeout(()=>{
 let lastKey='';
 function draw(force){
   mood=calcMood();
-  const key=mood+S.hat+S.neck;
+  const key=mood+S.hat+S.neck+eating;
   if(force||key!==lastKey){$('biSvg').innerHTML=biSVG(mood,S.hat,S.neck);lastKey=key}
   $('bi').classList.toggle('eat',eating);
   $('stage').classList.toggle('sleep',S.sleep);
