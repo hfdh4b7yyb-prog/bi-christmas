@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>bi 的圣诞节</title>
-<meta name="claude:search" content="一个圣诞主题的云养猫小游戏：照顾一只叫 bi 的白色胖猫，喂饭、摸摸、陪玩、哄睡，玩接礼物小游戏赚铃铛币，给它买圣诞帽、鹿角、围巾，装饰圣诞树。夜晚雪景小屋画面，有圣诞倒计时和每日签到，进度会自动保存。类似电子宠物、拓麻歌子式的养成小游戏。">
+<meta name="claude:search" content="一个圣诞主题的云养猫小游戏：照顾一只叫 bi 的白色胖猫，喂饭、摸摸、陪玩、哄睡，玩接礼物小游戏赚铃铛币，给它买圣诞帽、鹿角、围巾，装饰圣诞树。夜晚雪景小屋画面，有圣诞倒计时和每日签到，进度会自动保存。支持中文和越南语切换。类似电子宠物、拓麻歌子式的养成小游戏。">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Baloo+2:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#4a0f1c;--wall:#7c1d2c;--wall2:#6a1726;--wood:#4a2a1c;--gold:#f5c451;--ink:#fff6ea;--snow:#fffdf8;--red:#d8323c;--pine:#1f5a3a;--card:#5e1524;--line:#2a0a10}
+:root{--fun:"ZCOOL KuaiLe","PingFang SC",system-ui,sans-serif;color-scheme:dark;--bg:#4a0f1c;--wall:#7c1d2c;--wall2:#6a1726;--wood:#4a2a1c;--gold:#f5c451;--ink:#fff6ea;--snow:#fffdf8;--red:#d8323c;--pine:#1f5a3a;--card:#5e1524;--line:#2a0a10}
+html[lang=vi]{--fun:"Baloo 2",system-ui,sans-serif}
+html[lang=vi] h1,html[lang=vi] .act,html[lang=vi] .more button,html[lang=vi] .sheet h2,html[lang=vi] .big,html[lang=vi] .tag{font-weight:700}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,.fun{font-family:"ZCOOL KuaiLe","PingFang SC",system-ui,sans-serif;font-weight:400}
+h1,.fun{font-family:var(--fun);font-weight:400}
 button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px;border-radius:14px}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -25,6 +27,7 @@ h1 b{color:var(--gold);font-weight:400}
 .chips{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
 .chip{background:var(--card);border-radius:999px;padding:6px 12px;font-size:15px;display:flex;gap:6px;align-items:center;white-space:nowrap}
 .coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b8,var(--gold) 55%,#b8861d);display:inline-block;flex:none}
+.lang{background:var(--gold);color:#4a0f1c;padding:0 14px;font-weight:700;font-size:14px;white-space:nowrap}
 .icon-btn{background:var(--card);width:44px;padding:0;border-radius:50%;font-size:14px}
 
 /* stage */
@@ -58,7 +61,7 @@ h1 b{color:var(--gold);font-weight:400}
 .bi.eat .mouth{animation:chomp .3s infinite}
 @keyframes chomp{50%{transform:scaleY(.5)}}
 .mouth{transform-origin:102px 108px;transform-box:view-box}
-.tag{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);background:var(--gold);color:#4a0f1c;font-family:"ZCOOL KuaiLe",system-ui;font-size:22px;line-height:1;padding:5px 16px 7px;border-radius:8px;box-shadow:0 3px 0 #b8861d;pointer-events:none}
+.tag{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);background:var(--gold);color:#4a0f1c;font-family:var(--fun);font-size:22px;line-height:1;padding:5px 16px 7px;border-radius:8px;box-shadow:0 3px 0 #b8861d;pointer-events:none}
 .bubble{position:absolute;left:50%;bottom:100%;width:max-content;transform:translateX(-50%);background:#fff;color:#2a0a10;padding:8px 14px;border-radius:16px;font-size:16px;max-width:min(80%,320px);text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.2);transition:opacity .3s;pointer-events:none;z-index:4}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
 .bubble.hide{opacity:0}
@@ -66,7 +69,7 @@ h1 b{color:var(--gold);font-weight:400}
 @keyframes up{to{transform:translateY(-90px) scale(1.3);opacity:0}}
 .night{position:absolute;inset:0;background:rgba(8,6,30,.62);opacity:0;transition:opacity .8s;pointer-events:none;z-index:3}
 .sleep .night{opacity:1}
-.zzz{position:absolute;left:58%;bottom:52%;font-family:"ZCOOL KuaiLe";font-size:30px;color:#cfe3ff;z-index:4;display:none;animation:zz 2s infinite}
+.zzz{position:absolute;left:58%;bottom:52%;font-family:var(--fun);font-size:30px;color:#cfe3ff;z-index:4;display:none;animation:zz 2s infinite}
 .sleep .zzz{display:block}
 @keyframes zz{0%{transform:translate(0,0);opacity:0}30%{opacity:1}100%{transform:translate(30px,-50px);opacity:0}}
 
@@ -81,11 +84,11 @@ h1 b{color:var(--gold);font-weight:400}
 .lvl .t{flex:1;height:8px;border-radius:6px;background:#3a0b15;overflow:hidden}
 .lvl .f{height:100%;background:var(--gold);transition:width .5s}
 .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.act{background:var(--snow);color:#4a0f1c;font-size:18px;padding:10px 4px;box-shadow:0 4px 0 #c9b8a2;font-family:"ZCOOL KuaiLe",system-ui}
+.act{background:var(--snow);color:#4a0f1c;font-size:18px;padding:10px 4px;box-shadow:0 4px 0 #c9b8a2;font-family:var(--fun)}
 .act small{display:block;font-family:system-ui;font-size:13px;opacity:.7}
 .act:active{transform:translateY(3px);box-shadow:0 1px 0 #c9b8a2}
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
-.more button{background:var(--red);font-size:17px;box-shadow:0 4px 0 #8b1a22;font-family:"ZCOOL KuaiLe",system-ui}
+.more button{background:var(--red);font-size:17px;box-shadow:0 4px 0 #8b1a22;font-family:var(--fun)}
 .more button.gold{background:var(--gold);color:#4a0f1c;box-shadow:0 4px 0 #b8861d}
 .more button.pine{background:var(--pine);box-shadow:0 4px 0 #0f3321}
 .foot{margin-top:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;opacity:.75}
@@ -96,7 +99,7 @@ h1 b{color:var(--gold);font-weight:400}
 .modal.on{display:flex}
 .sheet{background:#fff8ee;color:#3a0b15;width:min(100%,640px);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 24px}
 @media(min-width:700px){.modal{align-items:center}.sheet{border-radius:22px}}
-.sheet h2{font-family:"ZCOOL KuaiLe",system-ui;font-weight:400;font-size:30px;line-height:1.1;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sheet h2{font-family:var(--fun);font-weight:400;font-size:30px;line-height:1.1;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sheet h3{margin:16px 0 8px;font-size:16px}
 .x{background:#eedfcb;width:44px;border-radius:50%;font-size:20px;flex:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
@@ -126,7 +129,7 @@ h1 b{color:var(--gold);font-weight:400}
 .gover{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16px}
 .gover.on{display:flex}
 .gover .sheet{border-radius:22px;text-align:center}
-.big{font-family:"ZCOOL KuaiLe",system-ui;font-size:52px;line-height:1.05;color:var(--red)}
+.big{font-family:var(--fun);font-size:52px;line-height:1.05;color:var(--red)}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%) translateY(-300%);background:var(--gold);color:#4a0f1c;padding:10px 18px;border-radius:14px;z-index:40;transition:transform .35s;font-weight:600;max-width:90vw;text-align:center}
 .toast.on{transform:translateX(-50%) translateY(0)}
 @media(max-width:480px){.acts{gap:8px}.act{font-size:16px}.bars{gap:6px}.bar{padding:6px 8px}.bar .l{font-size:13px}.chips .chip{padding:5px 10px}}
@@ -135,11 +138,12 @@ h1 b{color:var(--gold);font-weight:400}
 </head>
 <body>
 <header><div class="wrap">
-  <h1>bi 的<b>圣诞节</b></h1>
+  <h1 id="h1">bi 的<b>圣诞节</b></h1>
   <div class="cd" id="cd">距离圣诞节还有…</div>
   <div class="chips">
     <span class="chip"><span class="coin"></span><span id="coins">0</span></span>
-    <button class="icon-btn" id="mute" aria-label="声音开关">声</button>
+    <button class="lang" id="lang">Tiếng Việt</button>
+    <button class="icon-btn" id="mute" data-ta="声音开关" aria-label="声音开关">声</button>
   </div>
 </div></header>
 
@@ -157,7 +161,7 @@ h1 b{color:var(--gold);font-weight:400}
   </svg>
   <svg class="tree" id="tree" viewBox="0 0 200 260" aria-hidden="true"></svg>
   <div class="rug"></div>
-  <div class="bi" id="bi" role="button" tabindex="0" aria-label="摸摸 bi"><div class="bubble hide" id="bubble"></div><div id="biSvg"></div><span class="tag">bi</span></div>
+  <div class="bi" id="bi" role="button" tabindex="0" data-ta="摸摸 bi" aria-label="摸摸 bi"><div class="bubble hide" id="bubble"></div><div id="biSvg"></div><span class="tag">bi</span></div>
   <div class="zzz">Z z z</div>
   <div class="night"></div>
 </section>
@@ -166,45 +170,45 @@ h1 b{color:var(--gold);font-weight:400}
   <div class="bars" id="bars"></div>
   <div class="lvl"><span id="lvTxt">亲密度 Lv.1</span><div class="t"><div class="f" id="lvF"></div></div><span id="xpTxt">0/30</span></div>
   <div class="acts">
-    <button class="act" id="aFeed">喂饭<small>饱食</small></button>
-    <button class="act" id="aPet">摸摸<small>开心</small></button>
-    <button class="act" id="aPlay">玩耍<small>开心</small></button>
-    <button class="act" id="aSleep">睡觉<small>精力</small></button>
+    <button class="act" id="aFeed"><span data-t="喂饭">喂饭</span><small data-t="饱食">饱食</small></button>
+    <button class="act" id="aPet"><span data-t="摸摸">摸摸</span><small data-t="开心">开心</small></button>
+    <button class="act" id="aPlay"><span data-t="玩耍">玩耍</span><small data-t="开心">开心</small></button>
+    <button class="act" id="aSleep"><span data-t="睡觉">睡觉</span><small data-t="精力">精力</small></button>
   </div>
   <div class="more">
-    <button class="gold" id="bGame">接礼物</button>
-    <button id="bShop">装扮小店</button>
+    <button class="gold" id="bGame" data-t="接礼物">接礼物</button>
+    <button id="bShop" data-t="装扮小店">装扮小店</button>
     <button class="pine" id="bSign">每日礼物</button>
   </div>
-  <div class="foot"><span id="saveTxt">进度自动保存在本浏览器</span><button id="bReset">重新开始</button></div>
+  <div class="foot"><span id="saveTxt" data-t="进度自动保存在本浏览器">进度自动保存在本浏览器</span><button id="bReset" data-t="重新开始">重新开始</button></div>
 </div></section>
 
 <div class="modal" id="mFeed"><div class="sheet">
-  <h2>给 bi 吃点什么？<button class="x" data-close aria-label="关闭">×</button></h2>
+  <h2><span data-t="给 bi 吃点什么？">给 bi 吃点什么？</span><button class="x" data-close data-ta="关闭" aria-label="关闭">×</button></h2>
   <div class="feed" id="feedList"></div>
 </div></div>
 
 <div class="modal" id="mShop"><div class="sheet">
-  <h2>装扮小店<button class="x" data-close aria-label="关闭">×</button></h2>
-  <div style="font-size:14px">用接礼物赚的铃铛币换东西。帽子和脖子各能戴一件，点已拥有的再点一次可以摘下。</div>
-  <h3>帽子</h3><div class="grid" id="gHat"></div>
-  <h3>脖子</h3><div class="grid" id="gNeck"></div>
-  <h3>圣诞树和小屋</h3><div class="grid" id="gDecor"></div>
+  <h2><span data-t="装扮小店">装扮小店</span><button class="x" data-close data-ta="关闭" aria-label="关闭">×</button></h2>
+  <div style="font-size:14px" data-t="用接礼物赚的铃铛币换东西。帽子和脖子各能戴一件，点已拥有的再点一次可以摘下。">用接礼物赚的铃铛币换东西。帽子和脖子各能戴一件，点已拥有的再点一次可以摘下。</div>
+  <h3 data-t="帽子">帽子</h3><div class="grid" id="gHat"></div>
+  <h3 data-t="脖子">脖子</h3><div class="grid" id="gNeck"></div>
+  <h3 data-t="圣诞树和小屋">圣诞树和小屋</h3><div class="grid" id="gDecor"></div>
 </div></div>
 
 <div class="modal" id="mMsg"><div class="sheet">
-  <h2 id="msgT">提示<button class="x" data-close aria-label="关闭">×</button></h2>
+  <h2 id="msgT"><span>提示</span><button class="x" data-close data-ta="关闭" aria-label="关闭">×</button></h2>
   <div id="msgB"></div>
   <div class="row" id="msgR"></div>
 </div></div>
 
 <div class="game" id="game">
-  <div class="ghud"><span>得分 <b id="gScore">0</b></span><span class="sp"></span><span><b id="gTime">30</b> 秒</span><button id="gQuit">退出</button></div>
+  <div class="ghud"><span><span data-t="得分">得分</span> <b id="gScore">0</b></span><span class="sp"></span><span><b id="gTime">30</b> <span data-t="秒">秒</span></span><button id="gQuit" data-t="退出">退出</button></div>
   <canvas id="cv"></canvas>
   <div class="gover" id="gOver"><div class="sheet">
     <div class="big" id="gBig">0</div>
     <p id="gMsg"></p>
-    <div class="row"><button id="gBack">回小屋</button><button class="p" id="gAgain">再玩一局</button></div>
+    <div class="row"><button id="gBack" data-t="回小屋">回小屋</button><button class="p" id="gAgain" data-t="再玩一局">再玩一局</button></div>
   </div></div>
 </div>
 <div class="toast" id="toast"></div>
@@ -214,7 +218,9 @@ h1 b{color:var(--gold);font-weight:400}
 const $=id=>document.getElementById(id);
 const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
 const KEY='bi-xmas-v1';
-const DEF={food:70,joy:70,energy:80,coins:20,xp:0,lv:1,hat:'santa',neck:'',owned:['santa'],decor:['star'],sleep:false,t:Date.now(),sign:'',streak:0,best:0,mute:false,savedAt:0,games:0,letter:false};
+const DEF={lang:/^vi/i.test(navigator.language||'')?'vi':'zh',food:70,joy:70,energy:80,coins:20,xp:0,lv:1,hat:'santa',neck:'',owned:['santa'],decor:['star'],sleep:false,t:Date.now(),sign:'',streak:0,best:0,mute:false,savedAt:0,games:0,letter:false};
+let LANG='zh';
+const L=(k,...a)=>{let r=LANG==='vi'&&k in VI?VI[k]:(ZH[k]??k);a.forEach((v,i)=>{r=r.split('{'+i+'}').join(v)});return r};
 let S=null,mood='happy',tmpMood='',tmpTimer=0,eating=false;
 
 /* ---------- art ---------- */
@@ -278,6 +284,52 @@ const SHOP=[
   {id:'star',k:'decor',n:'树顶星星',p:0},{id:'lights',k:'decor',n:'彩灯',p:25},{id:'balls',k:'decor',n:'彩球',p:15},{id:'garland',k:'decor',n:'金色彩带',p:12},{id:'gifts',k:'decor',n:'树下礼物',p:30},{id:'stock',k:'decor',n:'壁炉袜子',p:18}
 ];
 
+/* ---------- i18n ---------- */
+const ZH={
+SIGN:'<p style="font-size:18px">bi 从圣诞袜里叼出了 <b>{0}</b> 枚铃铛币！</p><p>已经连续来看 bi <b>{1}</b> 天啦。连续越久，礼物越多。</p>',
+LETTER:'亲爱的你：\n\n圣诞快乐喵！\n谢谢你每天来喂我小鱼干、摸摸我的肚子、陪我接礼物。\n窗外下了好大的雪，可是小屋里一点也不冷，因为你在。\n新的一年也要一直一起玩哦！\n\n—— 永远圆滚滚的 bi\n（附赠 50 枚铃铛币）',
+RESET:'bi 的等级、铃铛币和装扮都会清空，从头养起。确定吗？'
+};
+const VI={
+SIGN:'<p style="font-size:18px">bi lôi từ trong tất Noel ra <b>{0}</b> xu chuông!</p><p>Bạn đã ghé thăm bi <b>{1}</b> ngày liên tiếp. Càng liên tiếp lâu, quà càng nhiều.</p>',
+LETTER:'Gửi bạn thân yêu,\n\nGiáng sinh vui vẻ nha meo!\nCảm ơn bạn ngày nào cũng cho mình ăn cá khô, xoa bụng mình và chơi Bắt quà cùng mình.\nNgoài cửa sổ tuyết rơi dày lắm, nhưng trong nhà chẳng lạnh chút nào, vì có bạn ở đây.\nNăm mới mình cũng chơi với nhau mãi nhé!\n\n—— bi, mãi mãi tròn vo\n(Tặng kèm 50 xu chuông)',
+RESET:'Cấp độ, xu chuông và đồ trang phục của bi sẽ bị xóa hết, nuôi lại từ đầu. Bạn chắc chứ?',
+'bi 的圣诞节':'Giáng sinh của bi','声音开关':'Bật/tắt âm thanh','摸摸 bi':'Vuốt ve bi','关闭':'Đóng','声':'Âm','静':'Tắt',
+'喂饭':'Cho ăn','饱食':'No bụng','摸摸':'Vuốt ve','开心':'Vui vẻ','玩耍':'Chơi','睡觉':'Ngủ','精力':'Năng lượng','叫醒':'Đánh thức',
+'接礼物':'Bắt quà','装扮小店':'Cửa hàng','每日礼物':'Quà mỗi ngày','今天已领取':'Đã nhận hôm nay',
+'进度自动保存在本浏览器':'Tiến độ tự lưu trên trình duyệt này','进度已自动保存到你的账号':'Tiến độ đã tự lưu vào tài khoản của bạn','云端保存失败，先存在本浏览器':'Lưu đám mây thất bại, tạm lưu trên trình duyệt này','重新开始':'Chơi lại từ đầu',
+'给 bi 吃点什么？':'Cho bi ăn gì nào?',
+'用接礼物赚的铃铛币换东西。帽子和脖子各能戴一件，点已拥有的再点一次可以摘下。':'Dùng xu chuông kiếm được từ trò Bắt quà để mua đồ. Mũ và cổ mỗi chỗ đeo được một món, bấm lại món đang đeo để tháo ra.',
+'帽子':'Mũ','脖子':'Cổ','圣诞树和小屋':'Cây thông và ngôi nhà','提示':'Thông báo','得分':'Điểm','秒':'giây','退出':'Thoát','回小屋':'Về nhà','再玩一局':'Chơi ván nữa',
+'小鱼干':'Cá khô','姜饼人':'Bánh gừng','热牛奶':'Sữa nóng','饱食 +25':'No bụng +25','饱食 +15 开心 +12':'No +15, Vui +12','饱食 +12 精力 +12':'No +12, Sức +12',
+'圣诞帽':'Mũ Noel','驯鹿角':'Sừng tuần lộc','小精灵帽':'Mũ yêu tinh','雪人礼帽':'Mũ người tuyết','粉色蝴蝶结':'Nơ hồng','红围巾':'Khăn đỏ','铃铛项圈':'Vòng cổ chuông','绿围巾':'Khăn xanh','树顶星星':'Ngôi sao','彩灯':'Đèn nháy','彩球':'Quả châu','金色彩带':'Dây kim tuyến','树下礼物':'Quà dưới cây','壁炉袜子':'Tất Noel',
+'喵！今天也超开心～':'Meo! Hôm nay vui ghê~','圣诞节快到啦，我想要小鱼干礼物！':'Sắp Giáng sinh rồi, mình muốn quà là cá khô!','摸摸我的肚子嘛':'Xoa bụng mình đi mà','窗外在下雪耶':'Ngoài cửa sổ tuyết rơi kìa','我最喜欢你啦':'Mình thích bạn nhất luôn','要不要一起玩接礼物？':'Chơi Bắt quà với mình không?','我的帽子好看吗？':'Mũ của mình đẹp không?',
+'肚子咕咕叫了…':'Bụng kêu ọc ọc rồi…','想吃小鱼干…':'Muốn ăn cá khô…','饿饿，饭饭':'Đói đói, cơm cơm',
+'陪我玩一下嘛…':'Chơi với mình một chút đi…','你是不是忘了我…':'Bạn quên mình rồi à…','好无聊喵':'Chán quá meo',
+'好困…想睡觉':'Buồn ngủ quá… muốn ngủ','眼睛快睁不开了…':'Mắt sắp díp lại rồi…',
+'呼…呼…':'Khò… khò…','（梦到了好多小鱼干）':'(Mơ thấy thật nhiều cá khô)',
+'我们是好朋友了！':'Chúng mình là bạn thân rồi!','以后每天都要来看我哦':'Ngày nào cũng phải đến thăm mình nhé','你是世界上最好的铲屎官':'Bạn là con sen tốt nhất thế giới','我会一直等你回来的':'Mình sẽ luôn chờ bạn quay lại','这是我过得最开心的圣诞节！':'Đây là Giáng sinh vui nhất của mình!',
+'已读取你的云端进度':'Đã tải tiến độ đám mây của bạn','亲密度 Lv.{0}':'Thân thiết Lv.{0}',
+'圣诞快乐！bi 给你写了一封信':'Giáng sinh vui vẻ! bi viết cho bạn một lá thư','距离圣诞节还有 {0} 天':'Còn {0} ngày nữa là Giáng sinh',
+'亲密度升到 Lv.{0}！奖励 10 铃铛币':'Thân thiết lên Lv.{0}! Thưởng 10 xu chuông','嘘…bi 在睡觉':'Suỵt… bi đang ngủ',
+'喵～':'Meo~','咕噜咕噜…':'Grừ grừ…','再摸一下！':'Vuốt nữa đi!','好舒服喵':'Dễ chịu quá meo','嘿嘿':'Hì hì',
+'吃不下啦，肚子圆滚滚的':'No quá rồi, bụng tròn vo luôn','铃铛币不够啦，去玩接礼物吧':'Không đủ xu chuông, đi chơi Bắt quà nhé','+{0} 饱食':'+{0} No bụng',
+'小鱼干最好吃了！':'Cá khô ngon nhất!','姜饼人甜甜的～':'Bánh gừng ngọt ngào~','暖呼呼的牛奶～':'Sữa ấm áp quá~',
+'太累了…让我睡一会儿嘛':'Mệt quá… cho mình ngủ chút nhé',
+'追毛线球！':'Đuổi cuộn len!','抓到你啦！':'Bắt được rồi!','再来再来！':'Nữa nữa!','看我的猫猫跳！':'Xem mèo nhảy nè!',
+'睡饱啦！早上好喵':'Ngủ đã quá! Chào buổi sáng meo','唔…还有点困…':'Ưm… vẫn còn buồn ngủ…','我还不困呢！':'Mình chưa buồn ngủ đâu!','晚安…':'Chúc ngủ ngon…',
+'今日礼物':'Quà hôm nay','收下':'Nhận quà','{0} 铃铛币':'{0} xu chuông','免费':'Miễn phí',
+'已摆上（收起）':'Đã bày (cất đi)','摆上':'Bày ra','戴着（摘下）':'Đang đeo (tháo)','戴上':'Đeo vào',
+'还差 {0} 枚铃铛币':'Còn thiếu {0} xu chuông','买到了「{0}」！':'Đã mua "{0}"!','好看吗？好看吗？':'Đẹp không? Đẹp không?','凉快多了～':'Mát mẻ hơn rồi~',
+'太累了，先睡一觉吧':'Mệt quá, ngủ một giấc trước đã',
+'获得 <b>{0}</b> 枚铃铛币':'Nhận được <b>{0}</b> xu chuông','，新纪录！':' — kỷ lục mới!','。最高纪录 {0}':'. Kỷ lục: {0}','<br>bi 玩得好开心！':'<br>bi chơi vui quá!',
+'我接得好厉害吧！':'Mình bắt giỏi ghê đúng không!','下次一定接更多！':'Lần sau nhất định bắt nhiều hơn!',
+'bi 的圣诞信':'Thư Giáng sinh của bi','抱抱 bi':'Ôm bi',
+'重新开始？':'Chơi lại từ đầu?','再想想':'Để nghĩ lại','确定重来':'Chơi lại',
+'初次见面，我是 bi！':'Rất vui được gặp, mình là bi!','初次见面，我是 bi！请多多关照喵～':'Rất vui được gặp, mình là bi! Nhờ bạn chăm sóc nha meo~',
+'你终于来啦…我好饿':'Cuối cùng bạn cũng đến… mình đói quá','你回来啦！想你喵～':'Bạn về rồi! Nhớ bạn quá meo~'
+};
+
 /* ---------- sound ---------- */
 let ac=null;
 function beep(notes){if(S.mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;for(const [f,d] of notes){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.8}}catch(e){}}
@@ -319,7 +371,7 @@ function save(now){
 async function push(){
   if(saving){again=true;return}
   saving=true;
-  try{await dbRef.set(JSON.parse(JSON.stringify(S)));$('saveTxt').textContent='进度已自动保存到你的账号'}catch(e){$('saveTxt').textContent='云端保存失败，先存在本浏览器'}
+  try{await dbRef.set(JSON.parse(JSON.stringify(S)));setSave('进度已自动保存到你的账号')}catch(e){setSave('云端保存失败，先存在本浏览器')}
   saving=false;if(again){again=false;push()}
 }
 async function cloud(){
@@ -331,9 +383,9 @@ async function cloud(){
     const ref=db.doc('data/users/'+id+'/save');
     const snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
     dbRef=ref;
-    if(snap.exists){const r=snap.data();if((r.savedAt||0)>(S.savedAt||0)){S=norm(r);decay();draw(true);toast('已读取你的云端进度')}else save(true)}
+    if(snap.exists){const r=snap.data();if((r.savedAt||0)>(S.savedAt||0)){S=norm(r);decay();applyLang();toast(L('已读取你的云端进度'))}else save(true)}
     else if(!snap.metadata?.fromCache) save(true);
-    $('saveTxt').textContent='进度已自动保存到你的账号';
+    setSave('进度已自动保存到你的账号');
   }catch(e){}
 }
 
@@ -356,34 +408,34 @@ function draw(force){
   $('tree').innerHTML=treeSVG(S.decor);
   $('stock').style.display=S.decor.includes('stock')?'':'none';
   $('coins').textContent=S.coins;
-  const bars=[['饱食',S.food,'#f2a55a'],['开心',S.joy,'#ff6b8b'],['精力',S.energy,'#8fd3ff']];
+  const bars=[[L('饱食'),S.food,'#f2a55a'],[L('开心'),S.joy,'#ff6b8b'],[L('精力'),S.energy,'#8fd3ff']];
   $('bars').innerHTML=bars.map(([n,v,c])=>`<div class="bar"><div class="l"><span>${n}</span><b>${Math.round(v)}</b></div><div class="t"><div class="f" style="width:${v}%;background:${c}"></div></div></div>`).join('');
-  const need=S.lv*30;$('lvTxt').textContent='亲密度 Lv.'+S.lv;$('xpTxt').textContent=S.xp+'/'+need;$('lvF').style.width=(S.xp/need*100)+'%';
-  $('aSleep').firstChild.textContent=S.sleep?'叫醒':'睡觉';
+  const need=S.lv*30;$('lvTxt').textContent=L('亲密度 Lv.{0}',S.lv);$('xpTxt').textContent=S.xp+'/'+need;$('lvF').style.width=(S.xp/need*100)+'%';
+  $('aSleep').firstChild.textContent=L(S.sleep?'叫醒':'睡觉');
   for(const id of['aFeed','aPet','aPlay'])$(id).disabled=S.sleep;
   $('bGame').disabled=S.sleep;
-  $('bSign').textContent=S.sign===today()?'今天已领取':'每日礼物';
+  $('bSign').textContent=L(S.sign===today()?'今天已领取':'每日礼物');
   $('bSign').disabled=S.sign===today();
-  $('mute').textContent=S.mute?'静':'声';
+  $('mute').textContent=L(S.mute?'静':'声');
   countdown();
 }
 function countdown(){
   const n=new Date(),y=n.getFullYear();let x=new Date(y,11,25);
-  if(n.getMonth()===11&&n.getDate()===25){$('cd').textContent='圣诞快乐！bi 给你写了一封信';$('cd').style.cursor='pointer';return}
+  if(n.getMonth()===11&&n.getDate()===25){$('cd').textContent=L('圣诞快乐！bi 给你写了一封信');$('cd').style.cursor='pointer';return}
   if(n>x)x=new Date(y+1,11,25);
   const d=Math.ceil((x-new Date(y,n.getMonth(),n.getDate()))/864e5);
-  $('cd').textContent='距离圣诞节还有 '+d+' 天';
+  $('cd').textContent=L('距离圣诞节还有 {0} 天',d);
 }
 function xp(n){
   S.xp+=n;let up=false;while(S.xp>=S.lv*30){S.xp-=S.lv*30;S.lv++;up=true}
-  if(up){beep(SND.lvl);S.coins+=10;toast('亲密度升到 Lv.'+S.lv+'！奖励 10 铃铛币');say(LV_LINES[(S.lv-2)%LV_LINES.length],3500);anim('jump')}
+  if(up){beep(SND.lvl);S.coins+=10;toast(L('亲密度升到 Lv.{0}！奖励 10 铃铛币',S.lv));say(L(LV_LINES[(S.lv-2)%LV_LINES.length]),3500);anim('jump')}
 }
 function act(){decay();}
 
 /* actions */
 let petCd=0;
 function pet(e){
-  if(S.sleep){say('嘘…bi 在睡觉');return}
+  if(S.sleep){say(L('嘘…bi 在睡觉'));return}
   const now=Date.now();
   const st=$('stage').getBoundingClientRect();
   heart(e?.clientX?e.clientX-st.left:undefined,e?.clientY?e.clientY-st.top:undefined);
@@ -391,32 +443,32 @@ function pet(e){
   if(now-petCd<350)return;petCd=now;
   act();S.joy=clamp(S.joy+5);xp(1);beep(SND.meow);
   setTmp('smile',1500);
-  if(Math.random()<.35)say(['喵～','咕噜咕噜…','再摸一下！','好舒服喵','嘿嘿'][Math.floor(Math.random()*5)]);
+  if(Math.random()<.35)say(L(['喵～','咕噜咕噜…','再摸一下！','好舒服喵','嘿嘿'][Math.floor(Math.random()*5)]));
   draw();save();
 }
 function feed(f){
   act();
-  if(S.food>=96){say('吃不下啦，肚子圆滚滚的');closeAll();return}
-  if(S.coins<f.cost){toast('铃铛币不够啦，去玩接礼物吧');return}
+  if(S.food>=96){say(L('吃不下啦，肚子圆滚滚的'));closeAll();return}
+  if(S.coins<f.cost){toast(L('铃铛币不够啦，去玩接礼物吧'));return}
   S.coins-=f.cost;S.food=clamp(S.food+f.food);S.joy=clamp(S.joy+f.joy);S.energy=clamp(S.energy+f.energy);xp(3);
   closeAll();eating=true;tmpMood='happy';draw(true);beep(SND.eat);
-  fx('+'+f.food+' 饱食','#ffcf8a');
-  setTimeout(()=>{eating=false;tmpMood='';setTmp('smile',1500);say(f.id==='fish'?'小鱼干最好吃了！':f.id==='ginger'?'姜饼人甜甜的～':'暖呼呼的牛奶～');draw()},1500);
+  fx(L('+{0} 饱食',f.food),'#ffcf8a');
+  setTimeout(()=>{eating=false;tmpMood='';setTmp('smile',1500);say(L(f.id==='fish'?'小鱼干最好吃了！':f.id==='ginger'?'姜饼人甜甜的～':'暖呼呼的牛奶～'));draw()},1500);
   save();
 }
 function play(){
   act();
-  if(S.energy<15){say('太累了…让我睡一会儿嘛');return}
+  if(S.energy<15){say(L('太累了…让我睡一会儿嘛'));return}
   S.joy=clamp(S.joy+18);S.energy=clamp(S.energy-10);S.food=clamp(S.food-5,5);xp(4);
   anim('jump');beep(SND.meow);setTmp('happy',1200);
   for(let i=0;i<3;i++)setTimeout(()=>heart(),i*150);
-  say(['追毛线球！','抓到你啦！','再来再来！','看我的猫猫跳！'][Math.floor(Math.random()*4)]);
+  say(L(['追毛线球！','抓到你啦！','再来再来！','看我的猫猫跳！'][Math.floor(Math.random()*4)]));
   draw();save();
 }
 function sleep(){
   act();
-  if(S.sleep){S.sleep=false;say(S.energy>70?'睡饱啦！早上好喵':'唔…还有点困…');beep(SND.meow)}
-  else{if(S.energy>90){say('我还不困呢！');return}S.sleep=true;say('晚安…',1800)}
+  if(S.sleep){S.sleep=false;say(L(S.energy>70?'睡饱啦！早上好喵':'唔…还有点困…'));beep(SND.meow)}
+  else{if(S.energy>90){say(L('我还不困呢！'));return}S.sleep=true;say(L('晚安…'),1800)}
   draw(true);save();
 }
 function sign(){
@@ -424,7 +476,7 @@ function sign(){
   const y=new Date();y.setDate(y.getDate()-1);const yk=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
   S.streak=S.sign===yk?S.streak+1:1;S.sign=today();
   const g=10+Math.min(S.streak-1,6)*2;S.coins+=g;xp(5);beep(SND.coin);
-  msg('今日礼物','<p style="font-size:18px">bi 从圣诞袜里叼出了 <b>'+g+'</b> 枚铃铛币！</p><p>已经连续来看 bi <b>'+S.streak+'</b> 天啦。连续越久，礼物越多。</p>',[['收下','p',closeAll]]);
+  msg(L('今日礼物'),L('SIGN',g,S.streak),[[L('收下'),'p',closeAll]]);
   anim('jump');draw();save();
 }
 
@@ -438,7 +490,7 @@ function msg(t,html,btns){
   open('mMsg');
 }
 function renderFeed(){
-  $('feedList').innerHTML=FOODS.map((f,i)=>`<button data-f="${i}"><svg viewBox="0 0 100 90">${ITEM_ART[f.id]}</svg><b>${f.n}</b><small>${f.d}</small><small>${f.cost?f.cost+' 铃铛币':'免费'}</small></button>`).join('');
+  $('feedList').innerHTML=FOODS.map((f,i)=>`<button data-f="${i}"><svg viewBox="0 0 100 90">${ITEM_ART[f.id]}</svg><b>${L(f.n)}</b><small>${L(f.d)}</small><small>${f.cost?L('{0} 铃铛币',f.cost):L('免费')}</small></button>`).join('');
 }
 $('feedList').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)feed(FOODS[+b.dataset.f])});
 function itemArt(it){
@@ -452,18 +504,18 @@ function renderShop(){
     $(el).innerHTML=SHOP.filter(i=>i.k===k).map(i=>{
       const own=k==='decor'?S.decor.includes(i.id)||S.owned.includes(i.id):S.owned.includes(i.id);
       const on=k==='decor'?S.decor.includes(i.id):S[k]===i.id;
-      const lbl=!own?`<span class="coin"></span> ${i.p}`:(k==='decor'?(on?'已摆上（收起）':'摆上'):(on?'戴着（摘下）':'戴上'));
-      return `<div class="item${on?' on':''}">${itemArt(i)}<span class="n">${i.n}</span><button data-s="${i.id}" class="${own?(on?'own':'wear'):''}" style="display:flex;gap:6px;align-items:center;justify-content:center">${lbl}</button></div>`}).join('');
+      const lbl=!own?`<span class="coin"></span> ${i.p}`:L(k==='decor'?(on?'已摆上（收起）':'摆上'):(on?'戴着（摘下）':'戴上'));
+      return `<div class="item${on?' on':''}">${itemArt(i)}<span class="n">${L(i.n)}</span><button data-s="${i.id}" class="${own?(on?'own':'wear'):''}" style="display:flex;gap:6px;align-items:center;justify-content:center">${lbl}</button></div>`}).join('');
   }
 }
 $('mShop').addEventListener('click',e=>{
   const b=e.target.closest('[data-s]');if(!b)return;const it=SHOP.find(i=>i.id===b.dataset.s);
   const own=S.owned.includes(it.id)||(it.k==='decor'&&S.decor.includes(it.id));
-  if(!own){if(S.coins<it.p){toast('还差 '+(it.p-S.coins)+' 枚铃铛币');return}S.coins-=it.p;S.owned.push(it.id);beep(SND.coin);toast('买到了「'+it.n+'」！');
+  if(!own){if(S.coins<it.p){toast(L('还差 {0} 枚铃铛币',it.p-S.coins));return}S.coins-=it.p;S.owned.push(it.id);beep(SND.coin);toast(L('买到了「{0}」！',L(it.n)));
     if(it.k==='decor')S.decor.push(it.id);else S[it.k]=it.id;xp(2)}
   else if(it.k==='decor'){S.decor=S.decor.includes(it.id)?S.decor.filter(x=>x!==it.id):[...S.decor,it.id]}
   else S[it.k]=S[it.k]===it.id?'':it.id;
-  if(it.k!=='decor'){setTmp('smile',1500);say(S[it.k]?'好看吗？好看吗？':'凉快多了～')}
+  if(it.k!=='decor'){setTmp('smile',1500);say(L(S[it.k]?'好看吗？好看吗？':'凉快多了～'))}
   draw();renderShop();save();
 });
 
@@ -473,7 +525,7 @@ let G=null,biImg=new Image(),raf=0;
 function gImg(){biImg.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(biSVG('happy',S.hat,S.neck))}
 function startGame(){
   if(S.sleep)return;act();
-  if(S.energy<10){say('太累了，先睡一觉吧');return}
+  if(S.energy<10){say(L('太累了，先睡一觉吧'));return}
   gImg();$('game').classList.add('on');$('gOver').classList.remove('on');
   const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);cv.width=r.width*dpr;cv.height=r.height*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
   G={w:r.width,h:r.height,x:r.width/2,tx:r.width/2,items:[],score:0,left:30,last:performance.now(),spawn:0,flash:0,keys:{}};
@@ -485,7 +537,7 @@ function endGame(){
   S.coins+=sc;S.games++;S.joy=clamp(S.joy+15);S.energy=clamp(S.energy-8,5);S.food=clamp(S.food-6,5);xp(5+Math.floor(sc/5));
   const rec=sc>S.best;if(rec)S.best=sc;
   $('gBig').textContent='+'+sc;
-  $('gMsg').innerHTML='获得 <b>'+sc+'</b> 枚铃铛币'+(rec?'，新纪录！':'。最高纪录 '+S.best)+'<br>bi 玩得好开心！';
+  $('gMsg').innerHTML=L('获得 <b>{0}</b> 枚铃铛币',sc)+(rec?L('，新纪录！'):L('。最高纪录 {0}',S.best))+L('<br>bi 玩得好开心！');
   $('gOver').classList.add('on');beep(SND.lvl);draw();save(true);
 }
 function drawItem(it){
@@ -524,12 +576,12 @@ cv.addEventListener('pointermove',e=>{if(G&&(e.buttons||e.pointerType!=='mouse'|
 addEventListener('keydown',e=>{if(G&&$('game').classList.contains('on')&&/Arrow(Left|Right)/.test(e.key)){G.keys[e.key]=true;e.preventDefault()}});
 addEventListener('keyup',e=>{if(G)G.keys[e.key]=false});
 $('gQuit').onclick=()=>{cancelAnimationFrame(raf);if(G&&!G.over&&G.score>0){endGame()}else{$('game').classList.remove('on')}};
-$('gBack').onclick=()=>{$('game').classList.remove('on');say(G&&G.score>10?'我接得好厉害吧！':'下次一定接更多！')};
+$('gBack').onclick=()=>{$('game').classList.remove('on');say(L(G&&G.score>10?'我接得好厉害吧！':'下次一定接更多！'))};
 $('gAgain').onclick=startGame;
 
 /* ---------- letter ---------- */
 function letter(){
-  msg('bi 的圣诞信','<div class="letter">亲爱的你：\n\n圣诞快乐喵！\n谢谢你每天来喂我小鱼干、摸摸我的肚子、陪我接礼物。\n窗外下了好大的雪，可是小屋里一点也不冷，因为你在。\n新的一年也要一直一起玩哦！\n\n—— 永远圆滚滚的 bi\n（附赠 50 枚铃铛币）</div>',[['抱抱 bi','p',()=>{closeAll();anim('jump');for(let i=0;i<6;i++)setTimeout(()=>heart(),i*120)}]]);
+  msg(L('bi 的圣诞信'),'<div class="letter">'+L('LETTER')+'</div>',[[L('抱抱 bi'),'p',()=>{closeAll();anim('jump');for(let i=0;i<6;i++)setTimeout(()=>heart(),i*120)}]]);
   if(!S.letter){S.letter=true;S.coins+=50;save();draw()}
 }
 $('cd').addEventListener('click',()=>{const n=new Date();if(n.getMonth()===11&&n.getDate()===25)letter()});
@@ -545,21 +597,31 @@ $('bGame').onclick=startGame;
 $('bShop').onclick=()=>{renderShop();open('mShop')};
 $('bSign').onclick=sign;
 $('mute').onclick=()=>{S.mute=!S.mute;draw();save();if(!S.mute)beep(SND.meow)};
-$('bReset').onclick=()=>msg('重新开始？','<p>bi 的等级、铃铛币和装扮都会清空，从头养起。确定吗？</p>',[['再想想','',closeAll],['确定重来','p',()=>{S=norm({});S.t=Date.now();closeAll();draw(true);save(true);say('初次见面，我是 bi！')}]]);
+$('bReset').onclick=()=>msg(L('重新开始？'),'<p>'+L('RESET')+'</p>',[[L('再想想'),'',closeAll],[L('确定重来'),'p',()=>{const lg=S.lang;S=norm({});S.lang=lg;S.t=Date.now();closeAll();draw(true);save(true);say(L('初次见面，我是 bi！'))}]]);
 
 // snow in window
 $('snow').innerHTML=Array.from({length:22},(_,i)=>`<i class="flake" style="left:${Math.random()*100}%;animation-duration:${4+Math.random()*5}s;animation-delay:${-Math.random()*8}s;transform:scale(${.5+Math.random()})"></i>`).join('');
 
+function setSave(k){const e=$('saveTxt');e.dataset.t=k;e.textContent=L(k)}
+function applyLang(){
+  LANG=S.lang==='vi'?'vi':'zh';document.documentElement.lang=LANG==='vi'?'vi':'zh-CN';
+  document.title=L('bi 的圣诞节');$('h1').innerHTML=LANG==='vi'?'<b>Noel</b> của bi':'bi 的<b>圣诞节</b>';
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=L(e.dataset.t)});
+  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',L(e.dataset.ta)));
+  $('lang').textContent=LANG==='vi'?'中文':'Tiếng Việt';
+  draw(true);if($('mShop').classList.contains('on'))renderShop();if($('mFeed').classList.contains('on'))renderFeed();
+}
+$('lang').onclick=()=>{S.lang=S.lang==='vi'?'zh':'vi';applyLang();save();say(L(S.lang==='vi'?'Xin chào! Mình là bi~':'你好！我是 bi～'))};
 function start(d){
   let local=null;try{local=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
   const first=!local&&!(d&&d.t);
   S=norm(d&&d.t?d:local);
-  decay();draw(true);
+  decay();applyLang();
   window.claude?.hot?.snapshot?.(()=>S);
-  if(first)setTimeout(()=>say('初次见面，我是 bi！请多多关照喵～',3800),600);
-  else{const m=calcMood();setTimeout(()=>say(m==='hungry'?'你终于来啦…我好饿':m==='sleep'?'呼…呼…':'你回来啦！想你喵～',3200),600)}
+  if(first)setTimeout(()=>say(L('初次见面，我是 bi！请多多关照喵～'),3800),600);
+  else{const m=calcMood();setTimeout(()=>say(L(m==='hungry'?'你终于来啦…我好饿':m==='sleep'?'呼…呼…':'你回来啦！想你喵～'),3200),600)}
   setInterval(()=>{decay();draw();saveLocal()},5000);
-  setInterval(()=>{if(!S.sleep&&!$('game').classList.contains('on')&&Math.random()<.5){const l=LINES[calcMood()]||LINES.happy;say(l[Math.floor(Math.random()*l.length)])}},14000);
+  setInterval(()=>{if(!S.sleep&&!$('game').classList.contains('on')&&Math.random()<.5){const l=LINES[calcMood()]||LINES.happy;say(L(l[Math.floor(Math.random()*l.length)]))}},14000);
   setInterval(()=>save(),60000);
   addEventListener('visibilitychange',()=>{if(document.hidden){decay();save(true)}else{decay();draw()}});
   cloud();
