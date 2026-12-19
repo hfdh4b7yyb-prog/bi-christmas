@@ -451,6 +451,21 @@ const SSM = (() => {
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(orders)); } catch (e) {} };
   const cur = () => orders.find(o => o.o === S.cur);
 
+  // 新订单提醒：店主把 Server酱 的 SendKey 写进同一文件夹的 notify-key.txt，就会推送到她的微信。文件为空或读不到时不推送。
+  let NKEY = null;
+  const nkey = () => NKEY !== null ? Promise.resolve(NKEY) :
+    fetch('notify-key.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').catch(() => '')
+      .then(t => (NKEY = /^SCT[A-Za-z0-9]{8,}$/.test((t || '').trim()) ? t.trim() : ''));
+  function notify(title, desp) {
+    if (typeof fetch !== 'function') return;
+    nkey().then(k => {
+      if (!k) return;
+      const body = new URLSearchParams({ title: title.slice(0, 32), desp });
+      try { fetch('https://sctapi.ftqq.com/' + k + '.send', { method: 'POST', mode: 'no-cors', body, keepalive: true }).catch(() => {}); } catch (e) {}
+    });
+  }
+  const when = ts => new Date(ts).toLocaleString('zh-CN', { hour12: false });
+
   const backSVG = '<svg viewBox="0 0 100 160"><rect x="3" y="3" width="94" height="154" rx="8" fill="#231c45" stroke="#dcb86c" stroke-width="3"/><rect x="9" y="9" width="82" height="142" rx="5" fill="none" stroke="#dcb86c" stroke-width="1" opacity=".6"/><circle cx="50" cy="80" r="24" fill="none" stroke="#dcb86c" stroke-width="1.5"/><path d="M58 64a18 18 0 1 0 0 32a22 22 0 1 1 0-32z" fill="#f3dca2"/><path d="M50 26l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM50 118l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#dcb86c"/><text x="50" y="148" text-anchor="middle" font-family="Cinzel,serif" font-size="8" font-weight="700" fill="#dcb86c" letter-spacing="2">SSM</text></svg>';
 
   $('fan').innerHTML = [-28, -14, 0, 14, 28].map(a => '<div class="back" style="transform:rotate(' + a + 'deg)">' + backSVG + '</div>').join('') +
@@ -508,7 +523,18 @@ const SSM = (() => {
     $('amt').textContent = '¥' + o.a;
     $('qr').innerHTML = PAY_QR ? '<img alt="店主的微信收款码" src="' + PAY_QR + '">' : '<div class="ph">店主的微信收款码<br>（店主还没有上传）</div>';
   }
-  $('paid').onclick = () => show('code');
+  $('paid').onclick = () => {
+    const o = cur();
+    if (o && !o.told) {
+      const t = SSM.TIERS[o.t];
+      notify('新订单 ¥' + o.a + ' ' + t.name + ' ' + o.o,
+        '顾客点了「我已付款」，请先在微信里核对是否收到 ¥' + o.a + '。\n\n' +
+        '- 订单号：' + o.o + '\n- 档位：' + t.name + '（' + t.cards + ' 张牌）' + (o.p ? '\n- 追问自：' + o.p : '') +
+        '\n- 时间：' + when(o.ts) + '\n- 问题：' + o.q + '\n\n订单码（复制后粘到母端）：\n\n' + orderCode(o));
+      o.told = true; save();
+    }
+    show('code');
+  };
 
   // 订单码
   function orderCode(o) { return SSM.encodeOrder({ o: o.o, t: o.t, q: o.q, c: o.c, p: o.p, ts: o.ts, a: o.a }); }
@@ -546,6 +572,7 @@ const SSM = (() => {
     const v = fq(); if (!v) return;
     $('askCode').textContent = SSM.encodeAsk({ o: S.cur, q: v, ts: Date.now() });
     $('askBox').hidden = false; $('askNote').textContent = '';
+    if (S.lastAsk !== S.cur + v) { S.lastAsk = S.cur + v; notify('新追问 ' + S.cur, '顾客对订单 ' + S.cur + ' 发来追问：' + v + '\n\n追问码（复制后粘到母端）：\n\n' + $('askCode').textContent); }
   };
   $('copyAsk').onclick = () => copy($('askCode').textContent, $('askNote'));
   $('addCards').onclick = () => {
