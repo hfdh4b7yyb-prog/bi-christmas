@@ -66,7 +66,7 @@ textarea{min-height:120px;resize:vertical}
 .count{font:700 22px Cinzel,serif;color:var(--gold2)}
 /* pay */
 .pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.qr{aspect-ratio:1;max-width:280px;width:100%;border-radius:16px;background:#fff;display:grid;place-items:center;overflow:hidden;position:relative}
+.qr{aspect-ratio:1;max-width:300px;width:100%;border-radius:16px;background:#fff;display:grid;place-items:center;overflow:hidden;position:relative;z-index:61}
 .qr img{width:100%;height:100%;object-fit:contain;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
 .qr .ph{color:#3b2a58;text-align:center;padding:20px;font-size:15px;border:2px dashed #c9a35a;border-radius:12px;margin:14px}
 dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}
@@ -156,11 +156,11 @@ footer{text-align:center;padding:24px 16px 40px;color:var(--mute);font-size:13px
       <div class="panel">
         <dl id="sum"></dl>
         <div class="amt" id="amt"></div>
-        <p class="small">请用微信扫右边的收款码付款，并在付款备注里写上订单号。</p>
+        <p class="small">请用微信收款码付款，并在付款备注里写上订单号。</p>
       </div>
       <div class="panel" style="display:grid;justify-items:center;gap:12px">
         <div class="qr" id="qr"></div>
-        <p class="small">长按或截图保存后，在微信里扫一扫</p>
+        <p class="small" id="qrTip" style="max-width:300px"></p>
         <button id="paid">我已付款</button>
       </div>
     </div>
@@ -521,7 +521,11 @@ const SSM = (() => {
     const t = SSM.TIERS[o.t];
     $('sum').innerHTML = '<dt>订单号</dt><dd class="sel">' + E(o.o) + '</dd><dt>档位</dt><dd>' + E(t.name) + '（' + t.cards + ' 张牌）</dd><dt>问题</dt><dd>' + E(o.q) + '</dd>' + (o.p ? '<dt>追问自</dt><dd>' + E(o.p) + '</dd>' : '');
     $('amt').textContent = '¥' + o.a;
-    $('qr').innerHTML = PAY_QR ? '<img alt="店主的微信收款码" src="' + PAY_QR + '">' : '<div class="ph">店主的微信收款码<br>（店主还没有上传）</div>';
+    $('qr').innerHTML = PAY_QR ? '<img alt="店主的微信收款码" src="qr.jpg">' : '<div class="ph">店主的微信收款码<br>（店主还没有上传）</div>';
+    const im = $('qr').querySelector('img'); if (im) im.onerror = () => { im.onerror = null; im.src = PAY_QR; };
+    $('qrTip').textContent = /MicroMessenger/i.test(navigator.userAgent)
+      ? '长按上面的收款码，选「识别图中的二维码」，就能直接付款。'
+      : '用微信打开这个网页，就可以长按收款码直接付款；在其他浏览器里，请截图后用微信「扫一扫」→ 右上角「相册」选这张图付款。';
   }
   $('paid').onclick = () => {
     const o = cur();
